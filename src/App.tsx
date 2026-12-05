@@ -3,21 +3,31 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import React, { useId, useState } from 'react';
+import React, { useEffect, useId, useState } from 'react';
 import {
   ArrowRight,
   ArrowUpRight,
   Bell,
   Check,
+  ChevronLeft,
+  ChevronRight,
   Copy,
   ShieldCheck,
   Smartphone,
+  X,
   Zap,
 } from 'lucide-react';
 
-const BUILD_NUMBER = 8;
+const BUILD_NUMBER = 9;
 
 type ReleaseFilter = 'all' | 'published' | 'upcoming';
+
+interface AppScreenshot {
+  src: string;
+  label: string;
+  caption: string;
+  alt: string;
+}
 
 interface ReleaseItem {
   id: string;
@@ -29,9 +39,31 @@ interface ReleaseItem {
   packageId?: string;
   summary: string;
   highlights: string[];
+  screenshots?: AppScreenshot[];
   overviewHref?: string;
   privacyHref?: string;
 }
+
+const TURBO_TABLES_SCREENSHOTS: AppScreenshot[] = [
+  {
+    src: './assets/aistudio/screenshot_7_aaf9609f.png',
+    label: 'Speed Run',
+    caption: '3-lane synthwave gameplay with instant combo streaks and tap, swipe, or button controls.',
+    alt: 'Turbo Tables : Speed run gameplay showing Dashy collecting the correct answer 2 x 4 = 8 on a 3-lane track',
+  },
+  {
+    src: './assets/aistudio/screenshot_3_01cd6992.png',
+    label: 'Table Picker',
+    caption: 'Choose Slow or Normal speed, tables up to 25, Mixed Mode, and unlockable runner heroes.',
+    alt: 'Turbo Tables : Speed run home screen showing Runner Dashy, Slow and Normal speed toggles, and times tables 1 to 25',
+  },
+  {
+    src: './assets/aistudio/screenshot_6_c73ab84a.png',
+    label: 'Combo Burst',
+    caption: 'Real-time visual rewards, progress tracking, and distraction-free mental math practice.',
+    alt: 'Turbo Tables : Speed run center-lane gameplay celebrating 2 x 2 = 4 with star burst effects',
+  },
+];
 
 const RELEASES: ReleaseItem[] = [
   {
@@ -43,8 +75,9 @@ const RELEASES: ReleaseItem[] = [
     platform: 'Google Play · Android',
     packageId: 'com.m13studio.turbotables.speedrun',
     summary:
-      'High-tempo multiplication speed runs engineered for instant responsiveness, crisp visual feedback, and focused daily practice.',
-    highlights: ['Zero-lag input loop', 'Lightweight APK', 'Offline ready'],
+      'A 3-lane multiplication speed runner featuring unlockable heroes, tables 1–25 plus Mixed Mode, and Slow or Normal pacing—engineered with zero ads and offline-first speed.',
+    highlights: ['Tables 1–25 & Mixed Mode', '6 Unlockable Heroes', 'Zero Ads · Offline Ready'],
+    screenshots: TURBO_TABLES_SCREENSHOTS,
     overviewHref: 'turbotables/',
     privacyHref: 'turbotables/privacy-policy.html',
   },
@@ -110,14 +143,12 @@ function StudioLogoBadge({ size = 'lg' }: { size?: 'sm' | 'md' | 'lg' }) {
             <stop offset="100%" stopColor="#00F0FF" />
           </linearGradient>
         </defs>
-        {/* Chamfered command-center shield */}
         <path
           d="M12 3H52L61 12V52L52 61H12L3 52V12L12 3Z"
           fill={`url(#${bgId})`}
           stroke="#334155"
           strokeWidth="1.5"
         />
-        {/* Cyan corner accents */}
         <path
           d="M45 3H52L61 12V19"
           stroke="#00F0FF"
@@ -133,7 +164,6 @@ function StudioLogoBadge({ size = 'lg' }: { size?: 'sm' | 'md' | 'lg' }) {
           strokeLinecap="round"
           strokeLinejoin="round"
         />
-        {/* Crisp, high-legibility M13 mark */}
         <text
           x="32"
           y="39"
@@ -146,7 +176,6 @@ function StudioLogoBadge({ size = 'lg' }: { size?: 'sm' | 'md' | 'lg' }) {
           <tspan fill="#FFFFFF">M</tspan>
           <tspan fill={`url(#${cyanId})`}>13</tspan>
         </text>
-        {/* Precision baseline bars */}
         <rect x="16" y="48" width="16" height="2.2" rx="1.1" fill="#334155" />
         <rect x="34" y="48" width="14" height="2.2" rx="1.1" fill="#00F0FF" />
       </svg>
@@ -252,180 +281,112 @@ function UpcomingWireframeEmblem() {
   );
 }
 
-function CommandCenterHeroVisual() {
+function HeroScreenshotShowcase({
+  activeIndex,
+  onSelect,
+  onOpenLightbox,
+}: {
+  activeIndex: number;
+  onSelect: (index: number) => void;
+  onOpenLightbox: (index: number) => void;
+}) {
+  const activeShot = TURBO_TABLES_SCREENSHOTS[activeIndex];
+  const leftIndex = (activeIndex + TURBO_TABLES_SCREENSHOTS.length - 1) % TURBO_TABLES_SCREENSHOTS.length;
+  const rightIndex = (activeIndex + 1) % TURBO_TABLES_SCREENSHOTS.length;
+
   return (
-    <div
-      className="relative flex h-full min-h-[280px] flex-col justify-between overflow-hidden rounded-2xl border border-slate-700/50 bg-[#131B2E] p-6 sm:p-8"
-      aria-hidden="true"
-    >
-      <svg
-        viewBox="0 0 480 340"
-        fill="none"
-        xmlns="http://www.w3.org/2000/svg"
-        className="h-full w-full"
-      >
-        <defs>
-          <pattern
-            id="m13-grid"
-            width="32"
-            height="32"
-            patternUnits="userSpaceOnUse"
-          >
-            <path
-              d="M 32 0 L 0 0 0 32"
-              fill="none"
-              stroke="#94A3B8"
-              strokeOpacity="0.09"
-              strokeWidth="1"
-            />
-          </pattern>
-          <linearGradient
-            id="cyan-beam"
-            x1="0"
-            y1="0"
-            x2="480"
-            y2="340"
-            gradientUnits="userSpaceOnUse"
-          >
-            <stop offset="0%" stopColor="#00F0FF" stopOpacity="0.22" />
-            <stop offset="55%" stopColor="#00F0FF" stopOpacity="0.04" />
-            <stop offset="100%" stopColor="#0B0F17" stopOpacity="0" />
-          </linearGradient>
-        </defs>
+    <div className="relative flex h-full flex-col justify-between overflow-hidden rounded-2xl border border-slate-700/50 bg-[#131B2E] p-6 sm:p-7">
+      {/* Subtle architectural grid backdrop */}
+      <div
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_35%,rgba(0,240,255,0.12),transparent_65%)]"
+        aria-hidden="true"
+      />
 
-        <rect width="480" height="340" rx="12" fill="#0B0F17" />
-        <rect width="480" height="340" rx="12" fill="url(#m13-grid)" />
-        <rect width="480" height="340" rx="12" fill="url(#cyan-beam)" />
+      {/* Showcase top label */}
+      <div className="relative z-10 flex items-center justify-between gap-4 text-xs text-slate-400">
+        <span className="font-medium text-slate-200">Turbo Tables : Speed run</span>
+        <span>Actual Gameplay Capture</span>
+      </div>
 
-        {/* Architectural coordinate crosshairs */}
-        <path d="M32 24V40M24 32H40" stroke="#00F0FF" strokeOpacity="0.45" strokeWidth="1.25" />
-        <path d="M448 300V316M440 308H456" stroke="#64748B" strokeOpacity="0.5" strokeWidth="1.25" />
-
-        {/* Precision Mobile Device Frame */}
-        <rect
-          x="156"
-          y="34"
-          width="168"
-          height="272"
-          rx="26"
-          fill="#131B2E"
-          stroke="#334155"
-          strokeWidth="2"
-        />
-        <rect
-          x="166"
-          y="46"
-          width="148"
-          height="248"
-          rx="18"
-          fill="#0B0F17"
-          stroke="#1E293B"
-          strokeWidth="1.25"
-        />
-
-        {/* Top speaker notch */}
-        <rect x="218" y="55" width="44" height="5" rx="2.5" fill="#1E293B" />
-
-        {/* Inside Device: Turbo Tables Speed-Run Interface Wireframe */}
-        <rect
-          x="180"
-          y="74"
-          width="120"
-          height="46"
-          rx="10"
-          fill="#131B2E"
-          stroke="#00F0FF"
-          strokeOpacity="0.45"
-          strokeWidth="1.25"
-        />
-        <text
-          x="240"
-          y="104"
-          textAnchor="middle"
-          fill="#F8FAFC"
-          fontFamily="JetBrains Mono, monospace"
-          fontSize="20"
-          fontWeight="600"
+      {/* 3-Device Layered Stage */}
+      <div className="relative z-10 my-5 flex items-center justify-center gap-3 sm:gap-5">
+        {/* Left peeking screen */}
+        <button
+          type="button"
+          onClick={() => onSelect(leftIndex)}
+          aria-label={`Preview ${TURBO_TABLES_SCREENSHOTS[leftIndex].label}`}
+          className="hidden sm:block w-[112px] shrink-0 overflow-hidden rounded-[20px] border border-slate-700/70 bg-[#0B0F17] p-1 opacity-55 transition-all duration-150 hover:opacity-90 hover:border-[#00F0FF]/50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#00F0FF]"
         >
-          12 × 7 = ?
-        </text>
+          <img
+            src={TURBO_TABLES_SCREENSHOTS[leftIndex].src}
+            alt={TURBO_TABLES_SCREENSHOTS[leftIndex].alt}
+            referrerPolicy="no-referrer"
+            className="aspect-[9/19.5] w-full rounded-[16px] object-cover"
+          />
+        </button>
 
-        {/* Speed bar */}
-        <rect x="180" y="132" width="120" height="6" rx="3" fill="#1E293B" />
-        <rect x="180" y="132" width="86" height="6" rx="3" fill="#00F0FF" />
+        {/* Center focal device frame */}
+        <button
+          type="button"
+          onClick={() => onOpenLightbox(activeIndex)}
+          aria-label={`Open full view of ${activeShot.label} screenshot`}
+          className="group relative w-[188px] sm:w-[206px] shrink-0 overflow-hidden rounded-[28px] border-2 border-[#00F0FF]/45 bg-[#0B0F17] p-1.5 shadow-[0_18px_45px_rgba(0,0,0,0.55)] transition-transform duration-150 hover:scale-[1.015] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#00F0FF]"
+        >
+          <img
+            src={activeShot.src}
+            alt={activeShot.alt}
+            referrerPolicy="no-referrer"
+            className="aspect-[9/19.5] w-full rounded-[22px] object-cover"
+          />
+          <span className="pointer-events-none absolute inset-x-3 bottom-3 rounded-lg bg-[#0B0F17]/85 px-2.5 py-1 text-[11px] font-medium text-slate-200 opacity-0 backdrop-blur-sm transition-opacity duration-150 group-hover:opacity-100">
+            Click to enlarge
+          </span>
+        </button>
 
-        {/* 2x2 Tactile Answer Pad */}
-        <rect x="180" y="152" width="56" height="44" rx="9" fill="#131B2E" stroke="#334155" strokeWidth="1.25" />
-        <text x="208" y="179" textAnchor="middle" fill="#94A3B8" fontFamily="JetBrains Mono, monospace" fontSize="15">78</text>
+        {/* Right peeking screen */}
+        <button
+          type="button"
+          onClick={() => onSelect(rightIndex)}
+          aria-label={`Preview ${TURBO_TABLES_SCREENSHOTS[rightIndex].label}`}
+          className="hidden sm:block w-[112px] shrink-0 overflow-hidden rounded-[20px] border border-slate-700/70 bg-[#0B0F17] p-1 opacity-55 transition-all duration-150 hover:opacity-90 hover:border-[#00F0FF]/50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#00F0FF]"
+        >
+          <img
+            src={TURBO_TABLES_SCREENSHOTS[rightIndex].src}
+            alt={TURBO_TABLES_SCREENSHOTS[rightIndex].alt}
+            referrerPolicy="no-referrer"
+            className="aspect-[9/19.5] w-full rounded-[16px] object-cover"
+          />
+        </button>
+      </div>
 
-        <rect x="244" y="152" width="56" height="44" rx="9" fill="#00F0FF" />
-        <text x="272" y="179" textAnchor="middle" fill="#0B0F17" fontFamily="JetBrains Mono, monospace" fontSize="15" fontWeight="700">84</text>
-
-        <rect x="180" y="204" width="56" height="44" rx="9" fill="#131B2E" stroke="#334155" strokeWidth="1.25" />
-        <text x="208" y="231" textAnchor="middle" fill="#94A3B8" fontFamily="JetBrains Mono, monospace" fontSize="15">92</text>
-
-        <rect x="244" y="204" width="56" height="44" rx="9" fill="#131B2E" stroke="#334155" strokeWidth="1.25" />
-        <text x="272" y="231" textAnchor="middle" fill="#94A3B8" fontFamily="JetBrains Mono, monospace" fontSize="15">74</text>
-
-        {/* Bottom home indicator */}
-        <rect x="214" y="274" width="52" height="4" rx="2" fill="#334155" />
-
-        {/* Left & Right Precision Accent Lines */}
-        <path
-          d="M52 170H136"
-          stroke="#00F0FF"
-          strokeOpacity="0.4"
-          strokeWidth="1.25"
-          strokeDasharray="4 4"
-        />
-        <circle cx="136" cy="170" r="3.5" fill="#00F0FF" />
-        <rect
-          x="36"
-          y="148"
-          width="84"
-          height="44"
-          rx="8"
-          fill="#131B2E"
-          stroke="#334155"
-          strokeWidth="1.25"
-        />
-        <text x="78" y="167" textAnchor="middle" fill="#00F0FF" fontFamily="JetBrains Mono, monospace" fontSize="13" fontWeight="600">
-          60 FPS
-        </text>
-        <text x="78" y="182" textAnchor="middle" fill="#94A3B8" fontFamily="Plus Jakarta Sans, sans-serif" fontSize="9.5">
-          Input Loop
-        </text>
-
-        <path
-          d="M344 126H428"
-          stroke="#334155"
-          strokeWidth="1.25"
-          strokeDasharray="4 4"
-        />
-        <circle cx="344" cy="126" r="3.5" fill="#94A3B8" />
-        <rect
-          x="360"
-          y="104"
-          width="88"
-          height="44"
-          rx="8"
-          fill="#131B2E"
-          stroke="#334155"
-          strokeWidth="1.25"
-        />
-        <text x="404" y="123" textAnchor="middle" fill="#F8FAFC" fontFamily="JetBrains Mono, monospace" fontSize="12" fontWeight="600">
-          Android
-        </text>
-        <text x="404" y="138" textAnchor="middle" fill="#94A3B8" fontFamily="Plus Jakarta Sans, sans-serif" fontSize="9.5">
-          Google Play
-        </text>
-      </svg>
+      {/* Screen Switcher Controls */}
+      <div className="relative z-10 flex flex-wrap items-center justify-center gap-1.5">
+        {TURBO_TABLES_SCREENSHOTS.map((shot, idx) => {
+          const isActive = idx === activeIndex;
+          return (
+            <button
+              key={shot.src}
+              type="button"
+              onClick={() => onSelect(idx)}
+              className={`min-h-[34px] rounded-md px-3 py-1 text-xs font-medium whitespace-nowrap shrink-0 transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#00F0FF] ${
+                isActive
+                  ? 'bg-[#00F0FF] text-[#0B0F17] font-semibold'
+                  : 'bg-[#0B0F17]/80 text-slate-300 hover:text-slate-50'
+              }`}
+            >
+              {shot.label}
+            </button>
+          );
+        })}
+      </div>
     </div>
   );
 }
 
 export default function App() {
   const [filter, setFilter] = useState<ReleaseFilter>('all');
+  const [heroShotIndex, setHeroShotIndex] = useState<number>(0);
+  const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
   const [copiedPackageId, setCopiedPackageId] = useState<string | null>(null);
   const [showNotifyForm, setShowNotifyForm] = useState(false);
   const [notifyEmail, setNotifyEmail] = useState('');
@@ -436,6 +397,27 @@ export default function App() {
     if (filter === 'all') return true;
     return item.status === filter;
   });
+
+  useEffect(() => {
+    if (lightboxIndex === null) return;
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        setLightboxIndex(null);
+      } else if (event.key === 'ArrowRight') {
+        setLightboxIndex((prev) =>
+          prev === null ? null : (prev + 1) % TURBO_TABLES_SCREENSHOTS.length
+        );
+      } else if (event.key === 'ArrowLeft') {
+        setLightboxIndex((prev) =>
+          prev === null
+            ? null
+            : (prev + TURBO_TABLES_SCREENSHOTS.length - 1) % TURBO_TABLES_SCREENSHOTS.length
+        );
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [lightboxIndex]);
 
   const handleCopyPackageId = async (packageId: string) => {
     try {
@@ -576,9 +558,13 @@ export default function App() {
               </div>
             </div>
 
-            {/* Right Column: Inline Vector Command-Center Device Visual */}
+            {/* Right Column: Live Turbo Tables Screenshot Showcase */}
             <div className="lg:col-span-6">
-              <CommandCenterHeroVisual />
+              <HeroScreenshotShowcase
+                activeIndex={heroShotIndex}
+                onSelect={setHeroShotIndex}
+                onOpenLightbox={setLightboxIndex}
+              />
             </div>
           </div>
 
@@ -725,7 +711,7 @@ export default function App() {
                         </p>
 
                         {/* Clean unboxed highlights with typographic separators */}
-                        <div className="mt-5 flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs font-medium text-slate-400">
+                        <div className="mt-4 flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs font-medium text-slate-400">
                           {app.highlights.map((highlight, idx) => (
                             <React.Fragment key={highlight}>
                               {idx > 0 && (
@@ -737,6 +723,29 @@ export default function App() {
                             </React.Fragment>
                           ))}
                         </div>
+
+                        {/* App Screenshots Strip */}
+                        {app.screenshots && app.screenshots.length > 0 && (
+                          <div className="mt-6 grid grid-cols-3 gap-3">
+                            {app.screenshots.map((shot, idx) => (
+                              <button
+                                key={shot.src}
+                                type="button"
+                                onClick={() => setLightboxIndex(idx)}
+                                aria-label={`Inspect ${shot.label} screenshot`}
+                                className="group relative overflow-hidden rounded-xl border border-slate-700/70 bg-[#0B0F17] p-1 transition-all duration-150 hover:border-[#00F0FF]/60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#00F0FF]"
+                              >
+                                <img
+                                  src={shot.src}
+                                  alt={shot.alt}
+                                  loading="lazy"
+                                  referrerPolicy="no-referrer"
+                                  className="aspect-[9/16] w-full rounded-lg object-cover object-top transition-transform duration-200 group-hover:scale-[1.03]"
+                                />
+                              </button>
+                            ))}
+                          </div>
+                        )}
 
                         {/* Package Identifier Row with Copy Affordance */}
                         {app.packageId && (
@@ -976,6 +985,82 @@ export default function App() {
           </div>
         </div>
       </footer>
+
+      {/* Fullscreen Screenshot Lightbox */}
+      {lightboxIndex !== null && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label="Turbo Tables screenshot preview"
+          onClick={() => setLightboxIndex(null)}
+          className="fixed inset-0 z-50 flex items-center justify-center bg-[#0B0F17]/92 p-4 backdrop-blur-md sm:p-6"
+        >
+          <div
+            onClick={(event) => event.stopPropagation()}
+            className="relative flex max-h-[92vh] w-full max-w-md flex-col items-center gap-4"
+          >
+            <div className="flex w-full items-center justify-between gap-4">
+              <div className="text-sm font-medium text-slate-200">
+                <span>{TURBO_TABLES_SCREENSHOTS[lightboxIndex].label}</span>
+                <span className="mx-2 text-slate-600" aria-hidden="true">
+                  ·
+                </span>
+                <span className="font-mono text-xs tabular-nums text-slate-400">
+                  {lightboxIndex + 1} / {TURBO_TABLES_SCREENSHOTS.length}
+                </span>
+              </div>
+              <button
+                type="button"
+                onClick={() => setLightboxIndex(null)}
+                aria-label="Close screenshot preview"
+                className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-slate-700 bg-[#131B2E] text-slate-200 transition-colors hover:border-[#00F0FF]/60 hover:text-[#00F0FF] focus-visible:outline-2 focus-visible:outline-[#00F0FF]"
+              >
+                <X className="h-5 w-5" aria-hidden="true" />
+              </button>
+            </div>
+
+            <div className="relative flex items-center justify-center">
+              <button
+                type="button"
+                onClick={() =>
+                  setLightboxIndex(
+                    (lightboxIndex + TURBO_TABLES_SCREENSHOTS.length - 1) %
+                      TURBO_TABLES_SCREENSHOTS.length
+                  )
+                }
+                aria-label="Previous screenshot"
+                className="mr-3 inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-lg border border-slate-700 bg-[#131B2E] text-slate-200 transition-colors hover:border-[#00F0FF]/60 hover:text-[#00F0FF] focus-visible:outline-2 focus-visible:outline-[#00F0FF]"
+              >
+                <ChevronLeft className="h-5 w-5" aria-hidden="true" />
+              </button>
+
+              <div className="overflow-hidden rounded-[28px] border-2 border-[#00F0FF]/40 bg-[#0B0F17] p-1.5 shadow-2xl">
+                <img
+                  src={TURBO_TABLES_SCREENSHOTS[lightboxIndex].src}
+                  alt={TURBO_TABLES_SCREENSHOTS[lightboxIndex].alt}
+                  referrerPolicy="no-referrer"
+                  className="max-h-[70vh] w-auto rounded-[22px] object-contain"
+                />
+              </div>
+
+              <button
+                type="button"
+                onClick={() =>
+                  setLightboxIndex((lightboxIndex + 1) % TURBO_TABLES_SCREENSHOTS.length)
+                }
+                aria-label="Next screenshot"
+                className="ml-3 inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-lg border border-slate-700 bg-[#131B2E] text-slate-200 transition-colors hover:border-[#00F0FF]/60 hover:text-[#00F0FF] focus-visible:outline-2 focus-visible:outline-[#00F0FF]"
+              >
+                <ChevronRight className="h-5 w-5" aria-hidden="true" />
+              </button>
+            </div>
+
+            <p className="max-w-sm text-center text-xs leading-relaxed text-slate-400">
+              {TURBO_TABLES_SCREENSHOTS[lightboxIndex].caption}
+            </p>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

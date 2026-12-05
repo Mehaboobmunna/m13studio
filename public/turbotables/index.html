@@ -6,7 +6,7 @@
   <title>Turbo Tables : Speed run — M13 Studio</title>
   <meta
     name="description"
-    content="Turbo Tables : Speed run by M13 Studio — fast, lightweight, ad-free multiplication speed-run game for Android."
+    content="Turbo Tables : Speed run by M13 Studio — fast, lightweight, ad-free 3-lane multiplication speed-run game for Android."
   />
   <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
   <link rel="alternate icon" href="../favicon.ico" />
@@ -205,7 +205,7 @@
       display: grid;
       grid-template-columns: 1fr;
       gap: 36px;
-      align-items: stretch;
+      align-items: center;
     }
 
     @media (min-width: 960px) {
@@ -296,21 +296,40 @@
       gap: 12px;
     }
 
-    /* Visual Panel */
+    /* Hero Device Frame */
     .visual-card {
       border-radius: 16px;
       border: 1px solid var(--border);
       background: var(--surface);
       padding: 24px;
       display: flex;
-      flex-direction: column;
-      justify-content: space-between;
+      align-items: center;
+      justify-content: center;
+      background-image: radial-gradient(circle at 50% 45%, rgba(0, 240, 255, 0.12), transparent 65%);
     }
 
-    .visual-card svg {
-      width: 100%;
-      height: auto;
+    .phone-frame {
+      width: 230px;
+      border-radius: 30px;
+      border: 2px solid rgba(0, 240, 255, 0.45);
+      background: #0B0F17;
+      padding: 6px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+      cursor: pointer;
+      transition: transform 150ms ease, border-color 150ms ease;
+    }
+
+    .phone-frame:hover {
+      transform: translateY(-2px);
+      border-color: var(--accent);
+    }
+
+    .phone-frame img {
       display: block;
+      width: 100%;
+      aspect-ratio: 9 / 19.5;
+      object-fit: cover;
+      border-radius: 23px;
     }
 
     /* Sections */
@@ -332,6 +351,74 @@
       letter-spacing: -0.02em;
     }
 
+    /* Screenshots Gallery */
+    .gallery-grid {
+      margin-top: 32px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+    }
+
+    @media (min-width: 720px) {
+      .gallery-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .shot-card {
+      border-radius: 16px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      transition: border-color 150ms ease;
+    }
+
+    .shot-card:hover {
+      border-color: rgba(0, 240, 255, 0.45);
+    }
+
+    .shot-trigger {
+      display: block;
+      width: 100%;
+      padding: 6px;
+      border-radius: 22px;
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      background: #0B0F17;
+      cursor: pointer;
+      overflow: hidden;
+    }
+
+    .shot-trigger img {
+      display: block;
+      width: 100%;
+      aspect-ratio: 9 / 19.5;
+      object-fit: cover;
+      border-radius: 16px;
+      transition: transform 200ms ease;
+    }
+
+    .shot-trigger:hover img {
+      transform: scale(1.02);
+    }
+
+    .shot-title {
+      font-family: "Outfit", sans-serif;
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .shot-desc {
+      margin: 4px 0 0;
+      font-size: 0.85rem;
+      line-height: 1.55;
+      color: var(--text-muted);
+    }
+
+    /* Pillars */
     .pillars {
       margin-top: 32px;
       display: grid;
@@ -415,6 +502,73 @@
       color: var(--accent);
     }
 
+    /* Lightbox */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: rgba(11, 15, 23, 0.92);
+      backdrop-filter: blur(10px);
+    }
+
+    .lightbox.open {
+      display: flex;
+    }
+
+    .lightbox-inner {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+      max-width: 420px;
+      width: 100%;
+    }
+
+    .lightbox-header {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.875rem;
+      color: var(--text-secondary);
+    }
+
+    .lightbox-close {
+      width: 40px;
+      height: 40px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-primary);
+      font-size: 1.25rem;
+      cursor: pointer;
+    }
+
+    .lightbox-frame {
+      border-radius: 28px;
+      border: 2px solid rgba(0, 240, 255, 0.45);
+      background: #0B0F17;
+      padding: 6px;
+    }
+
+    .lightbox-frame img {
+      display: block;
+      max-height: 74vh;
+      width: auto;
+      border-radius: 22px;
+    }
+
+    .lightbox-caption {
+      margin: 0;
+      text-align: center;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
     /* Footer */
     footer {
       border-top: 1px solid var(--border-subtle);
@@ -480,9 +634,9 @@
       </a>
       <div class="nav-links">
         <a href="../">All Apps</a>
+        <a href="#screenshots">Screenshots</a>
         <a href="#highlights">Highlights</a>
         <a href="#details">App Details</a>
-        <a href="privacy-policy.html">Privacy Policy</a>
       </div>
       <a href="privacy-policy.html" class="btn-primary btn-compact">Privacy Policy</a>
     </div>
@@ -523,9 +677,9 @@
             </div>
 
             <p class="lead">
-              A fast, lightweight multiplication speed-run game crafted by M13 Studio. Built for
-              students, kids, and anyone sharpening mental math—with zero ads, zero tracking, and
-              instant offline play.
+              A fast, lightweight 3-lane multiplication speed-run game crafted by M13 Studio. Dash
+              through tables 1–25 or Mixed Mode with unlockable runner heroes—with zero ads, zero
+              tracking, and instant offline play.
             </p>
 
             <div class="package-box">
@@ -539,8 +693,11 @@
             </div>
 
             <div class="actions">
-              <a href="privacy-policy.html" class="btn-primary">
-                <span>Read Privacy Policy</span>
+              <a href="#screenshots" class="btn-primary">
+                <span>View Screenshots</span>
+              </a>
+              <a href="privacy-policy.html" class="btn-secondary">
+                <span>Privacy Policy</span>
               </a>
               <a href="mailto:m13gameison+turbotables@gmail.com" class="btn-secondary">
                 <span>Contact Support</span>
@@ -548,28 +705,100 @@
             </div>
           </div>
 
-          <div class="visual-card" aria-hidden="true">
-            <svg viewBox="0 0 380 320" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <rect width="380" height="320" rx="12" fill="#0B0F17" />
-              <rect x="28" y="24" width="324" height="72" rx="12" fill="#131B2E" stroke="#00F0FF" stroke-opacity="0.45" stroke-width="1.5" />
-              <text x="190" y="69" text-anchor="middle" fill="#F8FAFC" font-family="JetBrains Mono, monospace" font-size="28" font-weight="600">
-                13 × 8 = ?
-              </text>
-              <rect x="28" y="114" width="324" height="8" rx="4" fill="#1E293B" />
-              <rect x="28" y="114" width="240" height="8" rx="4" fill="#00F0FF" />
-              <rect x="28" y="142" width="154" height="68" rx="10" fill="#131B2E" stroke="#334155" stroke-width="1.5" />
-              <text x="105" y="184" text-anchor="middle" fill="#94A3B8" font-family="JetBrains Mono, monospace" font-size="22">96</text>
-              <rect x="198" y="142" width="154" height="68" rx="10" fill="#00F0FF" />
-              <text x="275" y="184" text-anchor="middle" fill="#0B0F17" font-family="JetBrains Mono, monospace" font-size="22" font-weight="700">104</text>
-              <rect x="28" y="224" width="154" height="68" rx="10" fill="#131B2E" stroke="#334155" stroke-width="1.5" />
-              <text x="105" y="266" text-anchor="middle" fill="#94A3B8" font-family="JetBrains Mono, monospace" font-size="22">108</text>
-              <rect x="198" y="224" width="154" height="68" rx="10" fill="#131B2E" stroke="#334155" stroke-width="1.5" />
-              <text x="275" y="266" text-anchor="middle" fill="#94A3B8" font-family="JetBrains Mono, monospace" font-size="22">112</text>
-            </svg>
+          <div class="visual-card">
+            <button
+              type="button"
+              class="phone-frame"
+              data-lightbox-src="../assets/aistudio/screenshot_7_aaf9609f.png"
+              data-lightbox-title="3-Lane Speed Run Gameplay"
+              data-lightbox-caption="Dash into the right lane with tap, swipe, or Left/Right buttons to build combo streaks."
+              aria-label="Enlarge Turbo Tables gameplay screenshot"
+            >
+              <img
+                src="../assets/aistudio/screenshot_7_aaf9609f.png"
+                alt="Turbo Tables : Speed run 3-lane gameplay screenshot"
+                referrerpolicy="no-referrer"
+              />
+            </button>
           </div>
         </div>
       </div>
     </header>
+
+    <section id="screenshots" class="section" aria-labelledby="screenshots-title">
+      <div class="container">
+        <div class="section-kicker">In-Game Captures</div>
+        <h2 id="screenshots-title">Screenshots</h2>
+
+        <div class="gallery-grid">
+          <figure class="shot-card" style="margin: 0;">
+            <button
+              type="button"
+              class="shot-trigger"
+              data-lightbox-src="../assets/aistudio/screenshot_3_01cd6992.png"
+              data-lightbox-title="Table & Hero Selector"
+              data-lightbox-caption="Switch between 6 unlockable heroes, Slow or Normal speed, tables 1–25, and Mixed Mode."
+              aria-label="Enlarge Table and Hero Selector screenshot"
+            >
+              <img
+                src="../assets/aistudio/screenshot_3_01cd6992.png"
+                alt="Turbo Tables home screen showing Runner Dashy, speed selector, and times tables 1 to 25"
+                loading="lazy"
+                referrerpolicy="no-referrer"
+              />
+            </button>
+            <figcaption>
+              <div class="shot-title">Table &amp; Hero Selector</div>
+              <p class="shot-desc">Pick tables 1–25 or Mixed Mode, adjust Slow/Normal speed, and swap unlockable heroes.</p>
+            </figcaption>
+          </figure>
+
+          <figure class="shot-card" style="margin: 0;">
+            <button
+              type="button"
+              class="shot-trigger"
+              data-lightbox-src="../assets/aistudio/screenshot_7_aaf9609f.png"
+              data-lightbox-title="3-Lane Speed Run Gameplay"
+              data-lightbox-caption="Collect matching answers on the synthwave track to stack combo streaks and points."
+              aria-label="Enlarge 3-Lane Speed Run Gameplay screenshot"
+            >
+              <img
+                src="../assets/aistudio/screenshot_7_aaf9609f.png"
+                alt="Turbo Tables gameplay showing Dashy scoring 2 x 4 = 8 with a 2x combo streak"
+                loading="lazy"
+                referrerpolicy="no-referrer"
+              />
+            </button>
+            <figcaption>
+              <div class="shot-title">3-Lane Speed Run</div>
+              <p class="shot-desc">Tap a lane, swipe, or use Left/Right buttons to dash through the right answer gate.</p>
+            </figcaption>
+          </figure>
+
+          <figure class="shot-card" style="margin: 0;">
+            <button
+              type="button"
+              class="shot-trigger"
+              data-lightbox-src="../assets/aistudio/screenshot_6_c73ab84a.png"
+              data-lightbox-title="Instant Feedback & Progress"
+              data-lightbox-caption="Clear 10-step round progress bar, celebratory bursts, and kid-friendly readability."
+              aria-label="Enlarge Instant Feedback and Progress screenshot"
+            >
+              <img
+                src="../assets/aistudio/screenshot_6_c73ab84a.png"
+                alt="Turbo Tables center-lane gameplay celebrating 2 x 2 = 4 with star particles"
+                loading="lazy"
+                referrerpolicy="no-referrer"
+              />
+            </button>
+            <figcaption>
+              <div class="shot-title">Instant Feedback &amp; Streaks</div>
+              <p class="shot-desc">Visual score pops, progress bars, and clear prompts reinforce multiplication mastery.</p>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
 
     <section id="highlights" class="section" aria-labelledby="highlights-title">
       <div class="container">
@@ -579,10 +808,10 @@
         <div class="pillars">
           <div class="pillar">
             <div class="pillar-num">01.</div>
-            <h3>Rapid Multiplication Runs</h3>
+            <h3>Flexible Practice Modes</h3>
             <p>
-              Practice tables against the clock with crisp touch responses, combo streaks, and
-              personal-best score tracking that keeps every session engaging.
+              Train any individual times table from 1× to 25× or jump into Mixed Mode, with
+              configurable multiplier limits (×10 to ×20) and Slow or Normal runner speeds.
             </p>
           </div>
 
@@ -591,7 +820,7 @@
             <h3>Zero Ads &amp; Zero Trackers</h3>
             <p>
               No banners, no interstitial videos, no third-party analytics SDKs, and no account
-              sign-in required. Just open the app and play immediately.
+              sign-in required. Just open the app and start running immediately.
             </p>
           </div>
 
@@ -599,8 +828,8 @@
             <div class="pillar-num">03.</div>
             <h3>Local-Only Progress</h3>
             <p>
-              High scores, completed table records, combo streaks, and audio preferences stay
-              strictly on your device in local storage and never leave your phone.
+              High scores, unlocked badges, completed table records, combo streaks, and audio
+              preferences stay strictly on your device in local storage.
             </p>
           </div>
         </div>
@@ -652,25 +881,74 @@
         <span aria-hidden="true">·</span>
         <a href="privacy-policy.html">Privacy Policy</a>
         <span aria-hidden="true">·</span>
-        <span class="build-tag">Build 8</span>
+        <span class="build-tag">Build 9</span>
       </div>
     </div>
   </footer>
+
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Screenshot preview">
+    <div class="lightbox-inner">
+      <div class="lightbox-header">
+        <span id="lightbox-title">Screenshot</span>
+        <button type="button" class="lightbox-close" id="lightbox-close" aria-label="Close preview">&times;</button>
+      </div>
+      <div class="lightbox-frame">
+        <img id="lightbox-img" src="" alt="" referrerpolicy="no-referrer" />
+      </div>
+      <p class="lightbox-caption" id="lightbox-caption"></p>
+    </div>
+  </div>
 
   <script>
     (function () {
       var btn = document.getElementById('copy-btn');
       var pkg = document.getElementById('pkg-id');
-      if (!btn || !pkg) return;
-      btn.addEventListener('click', function () {
-        var text = pkg.textContent || '';
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(text).catch(function () {});
-        }
-        btn.textContent = 'Copied';
-        window.setTimeout(function () {
-          btn.textContent = 'Copy ID';
-        }, 2000);
+      if (btn && pkg) {
+        btn.addEventListener('click', function () {
+          var text = pkg.textContent || '';
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text).catch(function () {});
+          }
+          btn.textContent = 'Copied';
+          window.setTimeout(function () {
+            btn.textContent = 'Copy ID';
+          }, 2000);
+        });
+      }
+
+      var lightbox = document.getElementById('lightbox');
+      var lightboxImg = document.getElementById('lightbox-img');
+      var lightboxTitle = document.getElementById('lightbox-title');
+      var lightboxCaption = document.getElementById('lightbox-caption');
+      var lightboxClose = document.getElementById('lightbox-close');
+      var triggers = document.querySelectorAll('[data-lightbox-src]');
+
+      function closeLightbox() {
+        if (!lightbox) return;
+        lightbox.classList.remove('open');
+      }
+
+      triggers.forEach(function (el) {
+        el.addEventListener('click', function () {
+          if (!lightbox || !lightboxImg) return;
+          lightboxImg.src = el.getAttribute('data-lightbox-src') || '';
+          lightboxImg.alt = el.getAttribute('data-lightbox-title') || 'Screenshot';
+          if (lightboxTitle) lightboxTitle.textContent = el.getAttribute('data-lightbox-title') || '';
+          if (lightboxCaption) lightboxCaption.textContent = el.getAttribute('data-lightbox-caption') || '';
+          lightbox.classList.add('open');
+        });
+      });
+
+      if (lightboxClose) {
+        lightboxClose.addEventListener('click', closeLightbox);
+      }
+      if (lightbox) {
+        lightbox.addEventListener('click', function (e) {
+          if (e.target === lightbox) closeLightbox();
+        });
+      }
+      window.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') closeLightbox();
       });
     })();
   </script>
