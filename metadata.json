@@ -1,0 +1,6 @@
+{
+  "name": "M13 Studio",
+  "description": "Fast, lightweight, and engaging mobile apps & games by M13 Studio.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

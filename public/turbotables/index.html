@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Turbo Tables : Speed run — M13 Studio</title>
+  <meta
+    name="description"
+    content="Turbo Tables : Speed run by M13 Studio — fast, lightweight, ad-free multiplication speed-run game for Android."
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Outfit:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    :root {
+      --bg: #0B0F17;
+      --surface: #131B2E;
+      --surface-elevated: #182238;
+      --accent: #00F0FF;
+      --accent-hover: #3BF4FF;
+      --text-primary: #F8FAFC;
+      --text-secondary: #CBD5E1;
+      --text-muted: #94A3B8;
+      --border: rgba(148, 163, 184, 0.18);
+      --border-subtle: rgba(255, 255, 255, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      background-color: var(--bg);
+      color: var(--text-primary);
+      font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      background-color: var(--bg);
+      background-image: radial-gradient(ellipse 60% 420px at 50% -40px, rgba(0, 240, 255, 0.09), transparent 70%);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3 {
+      font-family: "Outfit", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      margin: 0;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Top bar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(11, 15, 23, 0.9);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .topbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      height: 64px;
+    }
+
+    .brand {
+      font-family: "Outfit", sans-serif;
+      font-size: 1.125rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+      white-space: nowrap;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+    }
+
+    .nav-links a {
+      white-space: nowrap;
+      transition: color 150ms ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--accent);
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 44px;
+      padding: 10px 20px;
+      border-radius: 8px;
+      background: var(--accent);
+      color: var(--bg);
+      font-size: 0.875rem;
+      font-weight: 600;
+      white-space: nowrap;
+      border: none;
+      cursor: pointer;
+      transition: background-color 150ms ease, transform 150ms ease;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+    }
+
+    .btn-primary:active {
+      transform: scale(0.98);
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 44px;
+      padding: 10px 18px;
+      border-radius: 8px;
+      background: var(--surface);
+      color: var(--text-primary);
+      border: 1px solid var(--border);
+      font-size: 0.875rem;
+      font-weight: 500;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: border-color 150ms ease, color 150ms ease;
+    }
+
+    .btn-secondary:hover {
+      border-color: rgba(0, 240, 255, 0.55);
+      color: var(--accent);
+    }
+
+    .btn-compact {
+      min-height: 40px;
+      padding: 8px 14px;
+      font-size: 0.75rem;
+    }
+
+    main {
+      flex: 1;
+    }
+
+    /* Breadcrumb + Hero */
+    .hero {
+      padding: 48px 0 64px;
+    }
+
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      transition: color 150ms ease;
+    }
+
+    .back-link:hover {
+      color: var(--accent);
+    }
+
+    .hero-grid {
+      margin-top: 28px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 36px;
+      align-items: stretch;
+    }
+
+    @media (min-width: 960px) {
+      .hero-grid {
+        grid-template-columns: 7fr 5fr;
+        gap: 48px;
+      }
+    }
+
+    .app-identity {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .app-icon {
+      width: 68px;
+      height: 68px;
+      flex-shrink: 0;
+      border-radius: 16px;
+      border: 1px solid rgba(0, 240, 255, 0.35);
+      background: var(--surface);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .meta-line {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      letter-spacing: 0.01em;
+    }
+
+    .meta-sep {
+      margin: 0 8px;
+      color: #475569;
+    }
+
+    .hero h1 {
+      margin-top: 6px;
+      font-size: clamp(2rem, 4vw, 3rem);
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+      text-wrap: balance;
+    }
+
+    .lead {
+      margin: 20px 0 0;
+      max-width: 58ch;
+      font-size: 1rem;
+      line-height: 1.65;
+      color: var(--text-secondary);
+      letter-spacing: 0.01em;
+    }
+
+    .package-box {
+      margin-top: 28px;
+      padding: 16px 18px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .package-label {
+      display: block;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    .package-id {
+      display: block;
+      margin-top: 4px;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.85rem;
+      color: var(--accent);
+      word-break: break-all;
+    }
+
+    .actions {
+      margin-top: 24px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    /* Visual Panel */
+    .visual-card {
+      border-radius: 16px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .visual-card svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* Sections */
+    .section {
+      border-top: 1px solid var(--border-subtle);
+      padding: 56px 0;
+    }
+
+    .section-kicker {
+      font-size: 0.75rem;
+      font-weight: 500;
+      color: var(--accent);
+      letter-spacing: 0.02em;
+    }
+
+    .section h2 {
+      margin-top: 8px;
+      font-size: clamp(1.5rem, 2.5vw, 2rem);
+      letter-spacing: -0.02em;
+    }
+
+    .pillars {
+      margin-top: 32px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 28px;
+    }
+
+    @media (min-width: 768px) {
+      .pillars {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 36px;
+      }
+    }
+
+    .pillar {
+      border-top: 1px solid rgba(148, 163, 184, 0.14);
+      padding-top: 20px;
+    }
+
+    .pillar-num {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.75rem;
+      color: var(--accent);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .pillar h3 {
+      margin-top: 10px;
+      font-size: 1.125rem;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .pillar p {
+      margin: 10px 0 0;
+      font-size: 0.9rem;
+      line-height: 1.65;
+      color: var(--text-muted);
+    }
+
+    /* Spec table */
+    .specs-grid {
+      margin-top: 28px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    @media (min-width: 640px) {
+      .specs-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .spec-row {
+      padding: 16px 20px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 16px;
+    }
+
+    .spec-key {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .spec-val {
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      text-align: right;
+    }
+
+    .spec-val-mono {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.8rem;
+      color: var(--accent);
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border-subtle);
+      padding: 28px 0;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+      font-size: 0.75rem;
+    }
+
+    .footer-links a:hover {
+      color: var(--accent);
+    }
+
+    .build-tag {
+      font-family: "JetBrains Mono", monospace;
+      color: #64748B;
+      font-variant-numeric: tabular-nums;
+    }
+
+    @media (max-width: 640px) {
+      .nav-links {
+        display: none;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      * {
+        transition: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <nav class="topbar" aria-label="Primary navigation">
+    <div class="container topbar-inner">
+      <a href="../" class="brand">M13 Studio</a>
+      <div class="nav-links">
+        <a href="../">All Apps</a>
+        <a href="#highlights">Highlights</a>
+        <a href="#details">App Details</a>
+        <a href="privacy-policy.html">Privacy Policy</a>
+      </div>
+      <a href="privacy-policy.html" class="btn-primary btn-compact">Privacy Policy</a>
+    </div>
+  </nav>
+
+  <main>
+    <header class="hero">
+      <div class="container">
+        <a href="../" class="back-link">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M19 12H5" />
+            <path d="M12 19l-7-7 7-7" />
+          </svg>
+          <span>Back to M13 Studio</span>
+        </a>
+
+        <div class="hero-grid">
+          <div>
+            <div class="app-identity">
+              <div class="app-icon" aria-hidden="true">
+                <svg viewBox="0 0 64 64" width="52" height="52" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <rect x="6" y="6" width="52" height="52" rx="12" fill="#0B0F17" stroke="#00F0FF" stroke-opacity="0.35" stroke-width="1.5" />
+                  <path d="M16 22H30M23 15V29" stroke="#94A3B8" stroke-width="2.5" stroke-linecap="round" />
+                  <path d="M17 41L29 41M17 47L25 47" stroke="#475569" stroke-width="2.5" stroke-linecap="round" />
+                  <path d="M41 15L32 33H41L36 49L50 28H40L45 15H41Z" fill="#00F0FF" />
+                </svg>
+              </div>
+              <div>
+                <div class="meta-line">
+                  <span>Google Play</span>
+                  <span class="meta-sep" aria-hidden="true">·</span>
+                  <span>Arcade &amp; Mental Math</span>
+                  <span class="meta-sep" aria-hidden="true">·</span>
+                  <span>Android</span>
+                </div>
+                <h1>Turbo Tables : Speed run</h1>
+              </div>
+            </div>
+
+            <p class="lead">
+              A fast, lightweight multiplication speed-run game crafted by M13 Studio. Built for
+              students, kids, and anyone sharpening mental math—with zero ads, zero tracking, and
+              instant offline play.
+            </p>
+
+            <div class="package-box">
+              <div>
+                <span class="package-label">Android Package Identifier</span>
+                <code class="package-id" id="pkg-id">com.m13studio.turbotables.speedrun</code>
+              </div>
+              <button type="button" class="btn-secondary btn-compact" id="copy-btn">
+                Copy ID
+              </button>
+            </div>
+
+            <div class="actions">
+              <a href="privacy-policy.html" class="btn-primary">
+                <span>Read Privacy Policy</span>
+              </a>
+              <a href="mailto:m13gameison+turbotables@gmail.com" class="btn-secondary">
+                <span>Contact Support</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="visual-card" aria-hidden="true">
+            <svg viewBox="0 0 380 320" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect width="380" height="320" rx="12" fill="#0B0F17" />
+              <rect x="28" y="24" width="324" height="72" rx="12" fill="#131B2E" stroke="#00F0FF" stroke-opacity="0.45" stroke-width="1.5" />
+              <text x="190" y="69" text-anchor="middle" fill="#F8FAFC" font-family="JetBrains Mono, monospace" font-size="28" font-weight="600">
+                13 × 8 = ?
+              </text>
+              <rect x="28" y="114" width="324" height="8" rx="4" fill="#1E293B" />
+              <rect x="28" y="114" width="240" height="8" rx="4" fill="#00F0FF" />
+              <rect x="28" y="142" width="154" height="68" rx="10" fill="#131B2E" stroke="#334155" stroke-width="1.5" />
+              <text x="105" y="184" text-anchor="middle" fill="#94A3B8" font-family="JetBrains Mono, monospace" font-size="22">96</text>
+              <rect x="198" y="142" width="154" height="68" rx="10" fill="#00F0FF" />
+              <text x="275" y="184" text-anchor="middle" fill="#0B0F17" font-family="JetBrains Mono, monospace" font-size="22" font-weight="700">104</text>
+              <rect x="28" y="224" width="154" height="68" rx="10" fill="#131B2E" stroke="#334155" stroke-width="1.5" />
+              <text x="105" y="266" text-anchor="middle" fill="#94A3B8" font-family="JetBrains Mono, monospace" font-size="22">108</text>
+              <rect x="198" y="224" width="154" height="68" rx="10" fill="#131B2E" stroke="#334155" stroke-width="1.5" />
+              <text x="275" y="266" text-anchor="middle" fill="#94A3B8" font-family="JetBrains Mono, monospace" font-size="22">112</text>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <section id="highlights" class="section" aria-labelledby="highlights-title">
+      <div class="container">
+        <div class="section-kicker">Core Experience</div>
+        <h2 id="highlights-title">Built for speed, focus, and safe learning</h2>
+
+        <div class="pillars">
+          <div class="pillar">
+            <div class="pillar-num">01.</div>
+            <h3>Rapid Multiplication Runs</h3>
+            <p>
+              Practice tables against the clock with crisp touch responses, combo streaks, and
+              personal-best score tracking that keeps every session engaging.
+            </p>
+          </div>
+
+          <div class="pillar">
+            <div class="pillar-num">02.</div>
+            <h3>Zero Ads &amp; Zero Trackers</h3>
+            <p>
+              No banners, no interstitial videos, no third-party analytics SDKs, and no account
+              sign-in required. Just open the app and play immediately.
+            </p>
+          </div>
+
+          <div class="pillar">
+            <div class="pillar-num">03.</div>
+            <h3>Local-Only Progress</h3>
+            <p>
+              High scores, completed table records, combo streaks, and audio preferences stay
+              strictly on your device in local storage and never leave your phone.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="details" class="section" aria-labelledby="details-title">
+      <div class="container">
+        <div class="section-kicker">Release Specifications</div>
+        <h2 id="details-title">App details &amp; compliance</h2>
+
+        <div class="specs-grid">
+          <div class="spec-row">
+            <span class="spec-key">Developer</span>
+            <span class="spec-val">M13 Studio</span>
+          </div>
+          <div class="spec-row">
+            <span class="spec-key">Package Name</span>
+            <span class="spec-val spec-val-mono">com.m13studio.turbotables.speedrun</span>
+          </div>
+          <div class="spec-row">
+            <span class="spec-key">Data Collection</span>
+            <span class="spec-val">None (100% Local Storage)</span>
+          </div>
+          <div class="spec-row">
+            <span class="spec-key">Privacy Compliance</span>
+            <span class="spec-val">COPPA &amp; GDPR-K Friendly</span>
+          </div>
+          <div class="spec-row">
+            <span class="spec-key">Connectivity</span>
+            <span class="spec-val">Fully Offline Capable</span>
+          </div>
+          <div class="spec-row">
+            <span class="spec-key">Support Contact</span>
+            <a class="spec-val" href="mailto:m13gameison+turbotables@gmail.com" style="color: var(--accent);">
+              m13gameison+turbotables@gmail.com
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div>&copy; 2026 M13 Studio. All rights reserved.</div>
+      <div class="footer-links">
+        <a href="../">M13 Studio Hub</a>
+        <span aria-hidden="true">·</span>
+        <a href="privacy-policy.html">Privacy Policy</a>
+        <span aria-hidden="true">·</span>
+        <span class="build-tag">Build 5</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var btn = document.getElementById('copy-btn');
+      var pkg = document.getElementById('pkg-id');
+      if (!btn || !pkg) return;
+      btn.addEventListener('click', function () {
+        var text = pkg.textContent || '';
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).catch(function () {});
+        }
+        btn.textContent = 'Copied';
+        window.setTimeout(function () {
+          btn.textContent = 'Copy ID';
+        }, 2000);
+      });
+    })();
+  </script>
+</body>
+</html>
