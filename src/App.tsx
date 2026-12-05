@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import React, { useState } from 'react';
+import React, { useId, useState } from 'react';
 import {
   ArrowRight,
   ArrowUpRight,
@@ -15,7 +15,7 @@ import {
   Zap,
 } from 'lucide-react';
 
-const BUILD_NUMBER = 5;
+const BUILD_NUMBER = 7;
 
 type ReleaseFilter = 'all' | 'published' | 'upcoming';
 
@@ -81,45 +81,74 @@ const STUDIO_PRINCIPLES = [
   },
 ];
 
-function StudioLogoBadge({ size = 'lg' }: { size?: 'sm' | 'lg' }) {
-  const dimensions = size === 'lg' ? 'h-14 w-14' : 'h-8 w-8';
+function StudioLogoBadge({ size = 'lg' }: { size?: 'sm' | 'md' | 'lg' }) {
+  const uid = useId().replace(/:/g, '');
+  const bgId = `m13-bg-${uid}`;
+  const cyanId = `m13-cyan-${uid}`;
+
+  const dimensions =
+    size === 'lg' ? 'h-16 w-16' : size === 'md' ? 'h-11 w-11' : 'h-9 w-9';
 
   return (
     <span
-      className={`inline-flex shrink-0 items-center justify-center rounded-xl border border-[#00F0FF]/35 bg-[#131B2E] ${dimensions}`}
+      className={`inline-flex shrink-0 items-center justify-center ${dimensions}`}
       aria-hidden="true"
     >
       <svg
         viewBox="0 0 64 64"
         fill="none"
         xmlns="http://www.w3.org/2000/svg"
-        className="h-full w-full p-2"
+        className="h-full w-full drop-shadow-[0_4px_14px_rgba(0,240,255,0.16)]"
       >
-        <rect
-          x="3"
-          y="3"
-          width="58"
-          height="58"
-          rx="11"
-          stroke="#00F0FF"
-          strokeOpacity="0.28"
+        <defs>
+          <linearGradient id={bgId} x1="4" y1="4" x2="60" y2="60" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stopColor="#1A2642" />
+            <stop offset="100%" stopColor="#0B0F17" />
+          </linearGradient>
+          <linearGradient id={cyanId} x1="30" y1="18" x2="54" y2="44" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stopColor="#7DF9FF" />
+            <stop offset="100%" stopColor="#00F0FF" />
+          </linearGradient>
+        </defs>
+        {/* Chamfered command-center shield */}
+        <path
+          d="M12 3H52L61 12V52L52 61H12L3 52V12L12 3Z"
+          fill={`url(#${bgId})`}
+          stroke="#334155"
           strokeWidth="1.5"
         />
+        {/* Cyan corner accents */}
         <path
-          d="M14 44V20L24 33L34 20V44"
-          stroke="#F8FAFC"
-          strokeWidth="4"
-          strokeLinecap="square"
-          strokeLinejoin="miter"
-        />
-        <path
-          d="M42 22H50L44 31H51L42 44"
+          d="M45 3H52L61 12V19"
           stroke="#00F0FF"
-          strokeWidth="3.75"
-          strokeLinecap="square"
-          strokeLinejoin="miter"
+          strokeWidth="2.5"
+          strokeLinecap="round"
+          strokeLinejoin="round"
         />
-        <rect x="12" y="12" width="4" height="4" fill="#00F0FF" />
+        <path
+          d="M3 45V52L12 61H19"
+          stroke="#00F0FF"
+          strokeOpacity="0.5"
+          strokeWidth="2"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+        {/* Crisp, high-legibility M13 mark */}
+        <text
+          x="32"
+          y="39"
+          textAnchor="middle"
+          fontFamily="Outfit, system-ui, -apple-system, Segoe UI, Arial, sans-serif"
+          fontSize="23"
+          fontWeight="800"
+          letterSpacing="-0.6"
+        >
+          <tspan fill="#FFFFFF">M</tspan>
+          <tspan fill={`url(#${cyanId})`}>13</tspan>
+        </text>
+        {/* Precision baseline bars */}
+        <rect x="16" y="48" width="16" height="2.2" rx="1.1" fill="#334155" />
+        <rect x="34" y="48" width="14" height="2.2" rx="1.1" fill="#00F0FF" />
       </svg>
     </span>
   );
@@ -454,9 +483,10 @@ export default function App() {
         <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-8 px-6">
           <a
             href="#top"
-            className="font-display text-lg font-bold tracking-tight text-slate-50 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#00F0FF]"
+            className="inline-flex items-center gap-2.5 font-display text-lg font-bold tracking-tight text-slate-50 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#00F0FF]"
           >
-            M13 Studio
+            <StudioLogoBadge size="sm" />
+            <span>M13 Studio</span>
           </a>
 
           <div className="hidden md:flex items-center gap-7 text-sm font-medium text-slate-300">
