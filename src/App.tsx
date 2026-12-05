@@ -15,7 +15,7 @@ import {
   Zap,
 } from 'lucide-react';
 
-const BUILD_NUMBER = 7;
+const BUILD_NUMBER = 8;
 
 type ReleaseFilter = 'all' | 'published' | 'upcoming';
 
