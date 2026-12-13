@@ -11,14 +11,32 @@ import {
   Check,
   ChevronLeft,
   ChevronRight,
-  Copy,
+  MessageSquare,
+  Send,
   ShieldCheck,
   Smartphone,
   X,
   Zap,
 } from 'lucide-react';
 
-const BUILD_NUMBER = 15;
+const BUILD_NUMBER = 20;
+const RAW_FORMSPREE_ENDPOINT = (import.meta.env.VITE_FORMSPREE_ENDPOINT ?? '').trim();
+
+function resolveFormspreeUrl(raw: string): string | null {
+  if (!raw) return null;
+  if (/^https:\/\/formspree\.io\/f\/[a-zA-Z0-9_-]+$/i.test(raw)) {
+    return raw;
+  }
+  if (/^[a-zA-Z0-9_-]{6,32}$/.test(raw)) {
+    return `https://formspree.io/f/${raw}`;
+  }
+  return null;
+}
+
+const FORMSPREE_URL = resolveFormspreeUrl(RAW_FORMSPREE_ENDPOINT);
+
+type FeedbackTopic = 'Feedback' | 'Bug Report' | 'Feature Idea' | 'Question';
+const FEEDBACK_TOPICS: FeedbackTopic[] = ['Feedback', 'Bug Report', 'Feature Idea', 'Question'];
 
 type ReleaseFilter = 'all' | 'published' | 'upcoming';
 
@@ -37,7 +55,6 @@ interface ReleaseItem {
   statusBadge?: string;
   category: string;
   platform: string;
-  packageId?: string;
   summary: string;
   highlights: string[];
   screenshots?: AppScreenshot[];
@@ -96,13 +113,12 @@ const RELEASES: ReleaseItem[] = [
     status: 'published',
     category: 'Arcade & Mental Math',
     platform: 'Google Play · Android',
-    packageId: 'com.m13studio.turbotables.speedrun',
     summary:
       'A 3-lane multiplication speed runner featuring unlockable heroes, tables 1–25 plus Mixed Mode, and Slow or Normal pacing—engineered with zero ads and offline-first speed.',
     highlights: ['Tables 1–25 & Mixed Mode', '6 Unlockable Heroes', 'Zero Ads · Offline Ready'],
     screenshots: TURBO_TABLES_SCREENSHOTS,
-    overviewHref: 'turbotables/',
-    privacyHref: 'turbotables/privacy-policy.html',
+    overviewHref: './turbotables/index.html',
+    privacyHref: './turbotables/privacy-policy.html',
   },
   {
     id: 't13-tekla-quiz',
@@ -112,7 +128,6 @@ const RELEASES: ReleaseItem[] = [
     statusBadge: 'Closed Testing on Google Play',
     category: 'Structural BIM & Engineering',
     platform: 'Google Play · Android',
-    packageId: 'com.m13studio.t13quiz',
     summary:
       'Master Tekla Structures with 3,632 verified detailing questions across 20 structured chapters.',
     highlights: ['3,632 Verified Questions', '20 Chapters · Offline Bank', '30s Speed Drill'],
@@ -120,6 +135,20 @@ const RELEASES: ReleaseItem[] = [
     overviewHref: './t13-tekla-quiz/index.html',
     overviewLabel: 'View App',
     privacyHref: './t13-tekla-quiz/privacy-policy.html',
+  },
+  {
+    id: 'money-honey',
+    slug: 'money-honey',
+    title: 'Money Honey: Money Manager',
+    status: 'published',
+    category: 'Personal Finance & Budgeting',
+    platform: 'Google Play · Android',
+    summary:
+      'Local-first personal expense tracker with Honey Jar savings goals, bill splits, A4 PDF reports, and optional encrypted cloud sync—no bank linking required.',
+    highlights: ['Local-First · No Bank Linking', 'Honey Jars & Bill Splits', 'A4 PDF Export · Optional Sync'],
+    overviewHref: './money-honey/index.html',
+    overviewLabel: 'View App',
+    privacyHref: './money-honey/privacy-policy.html',
   },
   {
     id: 'upcoming-app',
@@ -328,6 +357,49 @@ function T13QuizEmblem() {
   );
 }
 
+function MoneyHoneyEmblem() {
+  return (
+    <div
+      className="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl border border-amber-500/40 bg-[#0B0F17]"
+      aria-hidden="true"
+    >
+      <svg
+        viewBox="0 0 64 64"
+        fill="none"
+        xmlns="http://www.w3.org/2000/svg"
+        className="h-12 w-12"
+      >
+        <rect
+          x="6"
+          y="6"
+          width="52"
+          height="52"
+          rx="12"
+          fill="#131B2E"
+          stroke="#F59E0B"
+          strokeOpacity="0.4"
+          strokeWidth="1.5"
+        />
+        <path
+          d="M32 14L47 22.5V39.5L32 48L17 39.5V22.5L32 14Z"
+          fill="#D97706"
+          fillOpacity="0.2"
+          stroke="#F59E0B"
+          strokeWidth="2"
+          strokeLinejoin="round"
+        />
+        <path
+          d="M24 27.5H40M24 34.5H36"
+          stroke="#FDE68A"
+          strokeWidth="2.4"
+          strokeLinecap="round"
+        />
+        <circle cx="40" cy="34.5" r="2.5" fill="#F59E0B" />
+      </svg>
+    </div>
+  );
+}
+
 function GenericAppEmblem({ label }: { label: string }) {
   const monogram = label
     .split(/\s+/)
@@ -382,31 +454,75 @@ function UpcomingWireframeEmblem() {
   );
 }
 
-function HeroScreenshotShowcase({
-  activeIndex,
-  onSelect,
+const SHOWCASE_APPS = RELEASES.filter(
+  (app): app is ReleaseItem & { screenshots: AppScreenshot[] } =>
+    app.status === 'published' && Array.isArray(app.screenshots) && app.screenshots.length > 0
+);
+
+function HeroPortfolioShowcase({
+  activeAppIndex,
+  activeShotIndex,
+  onSelectApp,
+  onSelectShot,
   onOpenLightbox,
 }: {
-  activeIndex: number;
-  onSelect: (index: number) => void;
-  onOpenLightbox: (index: number) => void;
+  activeAppIndex: number;
+  activeShotIndex: number;
+  onSelectApp: (appIndex: number) => void;
+  onSelectShot: (shotIndex: number) => void;
+  onOpenLightbox: (app: ReleaseItem & { screenshots: AppScreenshot[] }, shotIndex: number) => void;
 }) {
-  const activeShot = TURBO_TABLES_SCREENSHOTS[activeIndex];
-  const leftIndex = (activeIndex + TURBO_TABLES_SCREENSHOTS.length - 1) % TURBO_TABLES_SCREENSHOTS.length;
-  const rightIndex = (activeIndex + 1) % TURBO_TABLES_SCREENSHOTS.length;
+  const activeApp = SHOWCASE_APPS[activeAppIndex] ?? SHOWCASE_APPS[0];
+  const shots = activeApp.screenshots;
+  const safeShotIndex = activeShotIndex < shots.length ? activeShotIndex : 0;
+  const activeShot = shots[safeShotIndex];
+  const leftIndex = (safeShotIndex + shots.length - 1) % shots.length;
+  const rightIndex = (safeShotIndex + 1) % shots.length;
+  const overviewUrl =
+    activeApp.overviewHref ?? (activeApp.slug ? `./${activeApp.slug}/index.html` : undefined);
 
   return (
-    <div className="relative flex h-full flex-col justify-between overflow-hidden rounded-2xl border border-slate-700/50 bg-[#131B2E] p-6 sm:p-7">
-      {/* Subtle architectural grid backdrop */}
+    <div className="relative flex h-full flex-col justify-between overflow-hidden rounded-2xl border border-slate-700/50 bg-[#131B2E] p-5 sm:p-7">
+      {/* Subtle architectural glow backdrop */}
       <div
         className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_35%,rgba(0,240,255,0.12),transparent_65%)]"
         aria-hidden="true"
       />
 
-      {/* Showcase top label */}
-      <div className="relative z-10 flex items-center justify-between gap-4 text-xs text-slate-400">
-        <span className="font-medium text-slate-200">Turbo Tables : Speed run</span>
-        <span>Actual Gameplay Capture</span>
+      {/* Multi-App Switcher Header */}
+      <div className="relative z-10 flex flex-wrap items-center justify-between gap-2">
+        <div
+          role="tablist"
+          aria-label="Preview M13 Studio apps"
+          className="inline-flex flex-wrap items-center gap-1 rounded-lg border border-slate-700/70 bg-[#0B0F17]/85 p-1"
+        >
+          {SHOWCASE_APPS.map((app, idx) => {
+            const isSelected = idx === activeAppIndex;
+            const shortName =
+              app.id === 'turbo-tables'
+                ? 'Turbo Tables'
+                : app.id === 't13-tekla-quiz'
+                  ? 'T13 Tekla Quiz'
+                  : app.title;
+            return (
+              <button
+                key={app.id}
+                type="button"
+                role="tab"
+                aria-selected={isSelected}
+                onClick={() => onSelectApp(idx)}
+                className={`min-h-[34px] rounded-md px-3 py-1 text-xs font-medium whitespace-nowrap shrink-0 transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#00F0FF] ${
+                  isSelected
+                    ? 'bg-[#00F0FF] text-[#0B0F17] font-semibold'
+                    : 'text-slate-300 hover:text-slate-50'
+                }`}
+              >
+                {shortName}
+              </button>
+            );
+          })}
+        </div>
+        <span className="text-xs text-slate-400">{activeApp.category}</span>
       </div>
 
       {/* 3-Device Layered Stage */}
@@ -414,13 +530,13 @@ function HeroScreenshotShowcase({
         {/* Left peeking screen */}
         <button
           type="button"
-          onClick={() => onSelect(leftIndex)}
-          aria-label={`Preview ${TURBO_TABLES_SCREENSHOTS[leftIndex].label}`}
+          onClick={() => onSelectShot(leftIndex)}
+          aria-label={`Preview ${shots[leftIndex].label} from ${activeApp.title}`}
           className="hidden sm:block w-[112px] shrink-0 overflow-hidden rounded-[20px] border border-slate-700/70 bg-[#0B0F17] p-1 opacity-55 transition-all duration-150 hover:opacity-90 hover:border-[#00F0FF]/50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#00F0FF]"
         >
           <img
-            src={TURBO_TABLES_SCREENSHOTS[leftIndex].src}
-            alt={TURBO_TABLES_SCREENSHOTS[leftIndex].alt}
+            src={shots[leftIndex].src}
+            alt={shots[leftIndex].alt}
             referrerPolicy="no-referrer"
             className="aspect-[9/19.5] w-full rounded-[16px] object-cover"
           />
@@ -429,8 +545,8 @@ function HeroScreenshotShowcase({
         {/* Center focal device frame */}
         <button
           type="button"
-          onClick={() => onOpenLightbox(activeIndex)}
-          aria-label={`Open full view of ${activeShot.label} screenshot`}
+          onClick={() => onOpenLightbox(activeApp, safeShotIndex)}
+          aria-label={`Open full view of ${activeShot.label} screenshot from ${activeApp.title}`}
           className="group relative w-[188px] sm:w-[206px] shrink-0 overflow-hidden rounded-[28px] border-2 border-[#00F0FF]/45 bg-[#0B0F17] p-1.5 shadow-[0_18px_45px_rgba(0,0,0,0.55)] transition-transform duration-150 hover:scale-[1.015] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#00F0FF]"
         >
           <img
@@ -447,38 +563,53 @@ function HeroScreenshotShowcase({
         {/* Right peeking screen */}
         <button
           type="button"
-          onClick={() => onSelect(rightIndex)}
-          aria-label={`Preview ${TURBO_TABLES_SCREENSHOTS[rightIndex].label}`}
+          onClick={() => onSelectShot(rightIndex)}
+          aria-label={`Preview ${shots[rightIndex].label} from ${activeApp.title}`}
           className="hidden sm:block w-[112px] shrink-0 overflow-hidden rounded-[20px] border border-slate-700/70 bg-[#0B0F17] p-1 opacity-55 transition-all duration-150 hover:opacity-90 hover:border-[#00F0FF]/50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#00F0FF]"
         >
           <img
-            src={TURBO_TABLES_SCREENSHOTS[rightIndex].src}
-            alt={TURBO_TABLES_SCREENSHOTS[rightIndex].alt}
+            src={shots[rightIndex].src}
+            alt={shots[rightIndex].alt}
             referrerPolicy="no-referrer"
             className="aspect-[9/19.5] w-full rounded-[16px] object-cover"
           />
         </button>
       </div>
 
-      {/* Screen Switcher Controls */}
-      <div className="relative z-10 flex flex-wrap items-center justify-center gap-1.5">
-        {TURBO_TABLES_SCREENSHOTS.map((shot, idx) => {
-          const isActive = idx === activeIndex;
-          return (
-            <button
-              key={shot.src}
-              type="button"
-              onClick={() => onSelect(idx)}
-              className={`min-h-[34px] rounded-md px-3 py-1 text-xs font-medium whitespace-nowrap shrink-0 transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#00F0FF] ${
-                isActive
-                  ? 'bg-[#00F0FF] text-[#0B0F17] font-semibold'
-                  : 'bg-[#0B0F17]/80 text-slate-300 hover:text-slate-50'
-              }`}
+      {/* Screen Switcher + Quick Link */}
+      <div className="relative z-10 flex flex-col gap-3">
+        <div className="flex flex-wrap items-center justify-center gap-1.5">
+          {shots.map((shot, idx) => {
+            const isActive = idx === safeShotIndex;
+            return (
+              <button
+                key={shot.src}
+                type="button"
+                onClick={() => onSelectShot(idx)}
+                className={`min-h-[34px] rounded-md px-3 py-1 text-xs font-medium whitespace-nowrap shrink-0 transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#00F0FF] ${
+                  isActive
+                    ? 'bg-[#00F0FF] text-[#0B0F17] font-semibold'
+                    : 'bg-[#0B0F17]/80 text-slate-300 hover:text-slate-50'
+                }`}
+              >
+                {shot.label}
+              </button>
+            );
+          })}
+        </div>
+
+        <div className="flex items-center justify-between gap-3 border-t border-white/[0.07] pt-3 text-xs">
+          <span className="truncate font-medium text-slate-300">{activeApp.title}</span>
+          {overviewUrl && (
+            <a
+              href={overviewUrl}
+              className="inline-flex shrink-0 items-center gap-1 font-medium text-[#00F0FF] transition-colors hover:text-[#3BF4FF]"
             >
-              {shot.label}
-            </button>
-          );
-        })}
+              <span>Open App Page</span>
+              <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+            </a>
+          )}
+        </div>
       </div>
     </div>
   );
@@ -486,22 +617,57 @@ function HeroScreenshotShowcase({
 
 export default function App() {
   const [filter, setFilter] = useState<ReleaseFilter>('all');
+  const [heroAppIndex, setHeroAppIndex] = useState<number>(0);
   const [heroShotIndex, setHeroShotIndex] = useState<number>(0);
   const [lightboxState, setLightboxState] = useState<{
     shots: AppScreenshot[];
     index: number;
     appTitle: string;
   } | null>(null);
-  const [copiedPackageId, setCopiedPackageId] = useState<string | null>(null);
   const [showNotifyForm, setShowNotifyForm] = useState(false);
   const [notifyEmail, setNotifyEmail] = useState('');
   const [notifyError, setNotifyError] = useState('');
+  const [notifySubmitting, setNotifySubmitting] = useState(false);
   const [notifySubmitted, setNotifySubmitted] = useState(false);
+
+  // Formspree feedback state
+  const [feedbackApp, setFeedbackApp] = useState<string>(() => {
+    try {
+      const param = new URLSearchParams(window.location.search).get('app');
+      if (param === 'turbotables') return 'Turbo Tables : Speed run';
+      if (param === 't13') return 'T13: Quiz on Tekla Structures';
+      if (param === 'money-honey') return 'Money Honey: Money Manager';
+    } catch {
+      // Ignore URL parsing issues on legacy browsers
+    }
+    return 'M13 Studio (General)';
+  });
+  const [feedbackTopic, setFeedbackTopic] = useState<FeedbackTopic>('Feedback');
+  const [feedbackName, setFeedbackName] = useState('');
+  const [feedbackEmail, setFeedbackEmail] = useState('');
+  const [feedbackMessage, setFeedbackMessage] = useState('');
+  const [feedbackGotcha, setFeedbackGotcha] = useState('');
+  const [feedbackStatus, setFeedbackStatus] = useState<
+    'idle' | 'submitting' | 'success' | 'error' | 'unconfigured'
+  >('idle');
+  const [feedbackError, setFeedbackError] = useState('');
 
   const visibleReleases = RELEASES.filter((item) => {
     if (filter === 'all') return true;
     return item.status === filter;
   });
+
+  useEffect(() => {
+    if (!window.location.hash) return;
+    const id = window.location.hash.slice(1);
+    if (!id) return;
+    const target = document.getElementById(id);
+    if (target) {
+      window.requestAnimationFrame(() => {
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+    }
+  }, []);
 
   useEffect(() => {
     if (lightboxState === null) return;
@@ -526,22 +692,7 @@ export default function App() {
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, [lightboxState]);
 
-  const handleCopyPackageId = async (packageId: string) => {
-    try {
-      await navigator.clipboard.writeText(packageId);
-      setCopiedPackageId(packageId);
-      window.setTimeout(() => {
-        setCopiedPackageId((current) => (current === packageId ? null : current));
-      }, 2000);
-    } catch {
-      setCopiedPackageId(packageId);
-      window.setTimeout(() => {
-        setCopiedPackageId((current) => (current === packageId ? null : current));
-      }, 2000);
-    }
-  };
-
-  const handleNotifySubmit = (event: React.FormEvent<HTMLFormElement>) => {
+  const handleNotifySubmit = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     const trimmed = notifyEmail.trim();
     const isValidEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(trimmed);
@@ -552,8 +703,109 @@ export default function App() {
     }
 
     setNotifyError('');
-    setNotifySubmitted(true);
-    setNotifyEmail('');
+    setNotifySubmitting(true);
+
+    try {
+      if (FORMSPREE_URL) {
+        const res = await fetch(FORMSPREE_URL, {
+          method: 'POST',
+          headers: {
+            Accept: 'application/json',
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify({
+            email: trimmed,
+            app: 'Upcoming App',
+            topic: 'Launch Notice',
+            _subject: '[M13 Studio] Launch Notice Request',
+          }),
+        });
+        if (!res.ok) {
+          throw new Error('Could not submit request.');
+        }
+      }
+      setNotifySubmitted(true);
+      setNotifyEmail('');
+    } catch {
+      setNotifyError('Could not send right now. Please try again in a moment.');
+    } finally {
+      setNotifySubmitting(false);
+    }
+  };
+
+  const handleFeedbackSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+
+    // Honeypot anti-spam trap
+    if (feedbackGotcha.trim() !== '') {
+      setFeedbackStatus('success');
+      return;
+    }
+
+    const trimmedEmail = feedbackEmail.trim();
+    const trimmedMessage = feedbackMessage.trim();
+
+    if (trimmedEmail && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(trimmedEmail)) {
+      setFeedbackError('Please enter a valid email address, or leave it blank.');
+      setFeedbackStatus('error');
+      return;
+    }
+
+    if (trimmedMessage.length < 10) {
+      setFeedbackError('Please write at least 10 characters so we have enough context to help.');
+      setFeedbackStatus('error');
+      return;
+    }
+
+    if (!FORMSPREE_URL) {
+      setFeedbackError('');
+      setFeedbackStatus('unconfigured');
+      return;
+    }
+
+    setFeedbackError('');
+    setFeedbackStatus('submitting');
+
+    try {
+      const response = await fetch(FORMSPREE_URL, {
+        method: 'POST',
+        headers: {
+          Accept: 'application/json',
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          app: feedbackApp,
+          topic: feedbackTopic,
+          name: feedbackName.trim() || 'Anonymous',
+          email: trimmedEmail || undefined,
+          message: trimmedMessage,
+          _subject: `[M13 Studio ${feedbackTopic}] ${feedbackApp}`,
+        }),
+      });
+
+      if (!response.ok) {
+        let errMessage = 'Unable to send feedback right now. Please try again in a moment.';
+        try {
+          const data = (await response.json()) as { errors?: Array<{ message?: string }> };
+          if (data.errors && data.errors[0]?.message) {
+            errMessage = data.errors[0].message;
+          }
+        } catch {
+          // Use default error message
+        }
+        setFeedbackError(errMessage);
+        setFeedbackStatus('error');
+        return;
+      }
+
+      setFeedbackStatus('success');
+      setFeedbackName('');
+      setFeedbackEmail('');
+      setFeedbackMessage('');
+    } catch {
+      setFeedbackError('Network error while sending feedback. Please check your connection and try again.');
+      setFeedbackStatus('error');
+    }
   };
 
   return (
@@ -592,16 +844,10 @@ export default function App() {
               Craft
             </a>
             <a
-              href="turbotables/"
+              href="#feedback"
               className="whitespace-nowrap shrink-0 transition-colors duration-150 hover:text-[#00F0FF] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#00F0FF]"
             >
-              Turbo Tables
-            </a>
-            <a
-              href="./t13-tekla-quiz/index.html"
-              className="whitespace-nowrap shrink-0 transition-colors duration-150 hover:text-[#00F0FF] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#00F0FF]"
-            >
-              T13 Quiz
+              Feedback
             </a>
           </div>
 
@@ -618,10 +864,10 @@ export default function App() {
 
       {/* Main Content */}
       <main id="top" className="relative z-10 flex-1">
-        {/* Studio Header / Hero Section */}
+        {/* Studio Header / Hero Section — Multi-App Portfolio Focus */}
         <header className="mx-auto max-w-6xl px-6 pt-14 pb-16 sm:pt-20 sm:pb-20">
           <div className="grid grid-cols-1 items-stretch gap-10 lg:grid-cols-12 lg:gap-12">
-            {/* Left Column: Logo Badge, Title, Tagline, Primary CTA */}
+            {/* Left Column: Studio Identity, Multi-App Positioning, Primary & Feedback CTAs */}
             <div className="flex flex-col justify-center lg:col-span-6">
               <div className="flex items-center gap-4">
                 <StudioLogoBadge size="lg" />
@@ -643,8 +889,9 @@ export default function App() {
               </p>
 
               <p className="mt-4 max-w-lg text-[15px] leading-relaxed tracking-[0.01em] text-slate-300 sm:text-base">
-                We design focused Android experiences built for quick sessions, crisp visual
-                clarity, and minimal device overhead—without bloat or distractions.
+                From rapid-fire arcade math runners and structural engineering quizzes to
+                local-first personal finance tools, every M13 Studio app is crafted for instant
+                launch speed, high-contrast clarity, and zero bloat.
               </p>
 
               <div className="mt-8 flex flex-wrap items-center gap-4">
@@ -652,29 +899,34 @@ export default function App() {
                   href="#apps"
                   className="inline-flex min-h-[44px] items-center gap-2 rounded-lg bg-[#00F0FF] px-5 py-2.5 text-sm font-semibold text-[#0B0F17] whitespace-nowrap shrink-0 transition-all duration-150 hover:bg-[#3BF4FF] active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#00F0FF]"
                 >
-                  <span>Browse Play Store Apps</span>
+                  <span>Browse All Apps</span>
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />
                 </a>
                 <a
-                  href="turbotables/"
+                  href="#feedback"
                   className="inline-flex min-h-[44px] items-center gap-2 rounded-lg border border-slate-700 bg-[#131B2E] px-5 py-2.5 text-sm font-medium text-slate-200 whitespace-nowrap shrink-0 transition-colors duration-150 hover:border-[#00F0FF]/50 hover:text-[#00F0FF] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#00F0FF]"
                 >
-                  <span>Turbo Tables Overview</span>
-                  <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                  <MessageSquare className="h-4 w-4" aria-hidden="true" />
+                  <span>Send Feedback</span>
                 </a>
               </div>
             </div>
 
-            {/* Right Column: Live Turbo Tables Screenshot Showcase */}
+            {/* Right Column: Interactive Multi-App Screenshot Showcase */}
             <div className="lg:col-span-6">
-              <HeroScreenshotShowcase
-                activeIndex={heroShotIndex}
-                onSelect={setHeroShotIndex}
-                onOpenLightbox={(idx) =>
+              <HeroPortfolioShowcase
+                activeAppIndex={heroAppIndex}
+                activeShotIndex={heroShotIndex}
+                onSelectApp={(idx) => {
+                  setHeroAppIndex(idx);
+                  setHeroShotIndex(0);
+                }}
+                onSelectShot={setHeroShotIndex}
+                onOpenLightbox={(app, idx) =>
                   setLightboxState({
-                    shots: TURBO_TABLES_SCREENSHOTS,
+                    shots: app.screenshots,
                     index: idx,
-                    appTitle: 'Turbo Tables : Speed run',
+                    appTitle: app.title,
                   })
                 }
               />
@@ -769,30 +1021,32 @@ export default function App() {
               </div>
             </div>
 
-            {/* Responsive Apps Grid — adapts automatically from 1–2 cards to 3+ apps */}
+            {/* Responsive Apps Grid — adapts cleanly for 1–2, 3, or 4+ apps */}
             <div
               className={`mt-10 grid grid-cols-1 gap-6 ${
-                visibleReleases.length >= 3
-                  ? 'md:grid-cols-2 lg:grid-cols-3'
-                  : 'lg:grid-cols-12'
+                visibleReleases.length === 4
+                  ? 'md:grid-cols-2'
+                  : visibleReleases.length >= 3
+                    ? 'md:grid-cols-2 lg:grid-cols-3'
+                    : 'lg:grid-cols-12'
               }`}
             >
               {visibleReleases.map((app) => {
-                const overviewUrl = app.overviewHref ?? (app.slug ? `${app.slug}/` : undefined);
+                const overviewUrl =
+                  app.overviewHref ?? (app.slug ? `./${app.slug}/index.html` : undefined);
                 const privacyUrl =
-                  app.privacyHref ?? (app.slug ? `${app.slug}/privacy-policy.html` : undefined);
-                const isThreeUp = visibleReleases.length >= 3;
-                const spanClass = isThreeUp
-                  ? ''
-                  : visibleReleases.length === 1
-                    ? 'lg:col-span-12'
-                    : app.status === 'published'
-                      ? 'lg:col-span-6'
-                      : 'lg:col-span-5';
+                  app.privacyHref ?? (app.slug ? `./${app.slug}/privacy-policy.html` : undefined);
+                const isThreeUp = visibleReleases.length === 3 || visibleReleases.length > 4;
+                const spanClass =
+                  visibleReleases.length >= 3
+                    ? ''
+                    : visibleReleases.length === 1
+                      ? 'lg:col-span-12'
+                      : app.status === 'published'
+                        ? 'lg:col-span-6'
+                        : 'lg:col-span-5';
 
                 if (app.status === 'published') {
-                  const isCopied = copiedPackageId === app.packageId;
-
                   return (
                     <article
                       key={app.id}
@@ -805,6 +1059,8 @@ export default function App() {
                             <TurboTablesEmblem />
                           ) : app.id === 't13-tekla-quiz' ? (
                             <T13QuizEmblem />
+                          ) : app.id === 'money-honey' ? (
+                            <MoneyHoneyEmblem />
                           ) : (
                             <GenericAppEmblem label={app.title} />
                           )}
@@ -870,39 +1126,6 @@ export default function App() {
                                 />
                               </button>
                             ))}
-                          </div>
-                        )}
-
-                        {/* Package Identifier Row with Copy Affordance */}
-                        {app.packageId && (
-                          <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-white/[0.08] pt-5">
-                            <div className="min-w-0">
-                              <span className="block text-xs text-slate-400">
-                                Package Identifier
-                              </span>
-                              <code className="mt-0.5 block truncate font-mono text-xs text-[#00F0FF] sm:text-[13px]">
-                                {app.packageId}
-                              </code>
-                            </div>
-
-                            <button
-                              type="button"
-                              onClick={() => handleCopyPackageId(app.packageId!)}
-                              aria-label={`Copy package ID ${app.packageId}`}
-                              className="inline-flex min-h-[40px] items-center gap-1.5 rounded-lg border border-slate-700 bg-[#0B0F17] px-3 py-2 text-xs font-medium text-slate-200 whitespace-nowrap shrink-0 transition-colors duration-150 hover:border-[#00F0FF]/50 hover:text-[#00F0FF] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#00F0FF]"
-                            >
-                              {isCopied ? (
-                                <>
-                                  <Check className="h-3.5 w-3.5 text-[#00F0FF]" aria-hidden="true" />
-                                  <span className="text-[#00F0FF]">Copied</span>
-                                </>
-                              ) : (
-                                <>
-                                  <Copy className="h-3.5 w-3.5" aria-hidden="true" />
-                                  <span>Copy ID</span>
-                                </>
-                              )}
-                            </button>
                           </div>
                         )}
                       </div>
@@ -1006,9 +1229,10 @@ export default function App() {
                             />
                             <button
                               type="submit"
-                              className="inline-flex min-h-[42px] items-center justify-center rounded-lg bg-[#00F0FF] px-4 py-2 text-xs font-semibold text-[#0B0F17] whitespace-nowrap shrink-0 transition-colors duration-150 hover:bg-[#3BF4FF] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#00F0FF]"
+                              disabled={notifySubmitting}
+                              className="inline-flex min-h-[42px] items-center justify-center rounded-lg bg-[#00F0FF] px-4 py-2 text-xs font-semibold text-[#0B0F17] whitespace-nowrap shrink-0 transition-colors duration-150 hover:bg-[#3BF4FF] disabled:opacity-60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#00F0FF]"
                             >
-                              Notify Me
+                              {notifySubmitting ? 'Sending...' : 'Notify Me'}
                             </button>
                           </div>
                           {notifyError && (
@@ -1074,6 +1298,248 @@ export default function App() {
             </div>
           </div>
         </section>
+        {/* Feedback Section (Formspree) */}
+        <section
+          id="feedback"
+          aria-labelledby="feedback-heading"
+          className="border-t border-white/[0.07] py-16 sm:py-20"
+        >
+          <div className="mx-auto max-w-6xl px-6">
+            <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-12">
+              {/* Left Column: Context */}
+              <div className="lg:col-span-5">
+                <p className="text-xs font-medium tracking-[0.02em] text-[#00F0FF]">
+                  User Feedback
+                </p>
+                <h2
+                  id="feedback-heading"
+                  className="mt-2 font-display text-2xl font-bold tracking-tight text-slate-50 [text-wrap:balance] sm:text-3xl"
+                >
+                  Help improve M13 Studio apps
+                </h2>
+                <p className="mt-4 text-[15px] leading-relaxed tracking-[0.01em] text-slate-300">
+                  Found a bug, spotted a question to refine, or have an idea for Turbo Tables, T13:
+                  Quiz on Tekla Structures, Money Honey, or our next release? Send a note straight
+                  to the developer.
+                </p>
+
+                <div className="mt-8 space-y-4 border-t border-slate-800 pt-6 text-sm text-slate-400">
+                  <div className="flex items-start gap-3">
+                    <MessageSquare
+                      className="mt-0.5 h-4 w-4 shrink-0 text-[#00F0FF]"
+                      aria-hidden="true"
+                    />
+                    <span>Select any M13 Studio app so your note routes with full context.</span>
+                  </div>
+                  <div className="flex items-start gap-3">
+                    <ShieldCheck
+                      className="mt-0.5 h-4 w-4 shrink-0 text-[#00F0FF]"
+                      aria-hidden="true"
+                    />
+                    <span>
+                      Email is optional—only include it if you would like a direct reply.
+                    </span>
+                  </div>
+                </div>
+              </div>
+
+              {/* Right Column: Formspree Form Card */}
+              <div className="lg:col-span-7">
+                <div className="rounded-2xl border border-slate-700/60 bg-[#131B2E] p-6 sm:p-8">
+                  {feedbackStatus === 'success' ? (
+                    <div role="status" className="py-6 text-center sm:py-8">
+                      <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-xl border border-[#00F0FF]/40 bg-[#00F0FF]/10 text-[#00F0FF]">
+                        <Check className="h-6 w-6" aria-hidden="true" />
+                      </div>
+                      <h3 className="mt-4 font-display text-xl font-bold text-slate-50">
+                        Feedback received
+                      </h3>
+                      <p className="mx-auto mt-2 max-w-md text-sm leading-relaxed text-slate-300">
+                        Thank you for taking a moment to write in. Your message has been delivered
+                        to M13 Studio.
+                      </p>
+                      <button
+                        type="button"
+                        onClick={() => setFeedbackStatus('idle')}
+                        className="mt-6 inline-flex min-h-[42px] items-center justify-center rounded-lg border border-slate-700 bg-[#0B0F17] px-5 py-2 text-sm font-medium text-slate-200 transition-colors hover:border-[#00F0FF]/50 hover:text-[#00F0FF] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#00F0FF]"
+                      >
+                        Send another message
+                      </button>
+                    </div>
+                  ) : (
+                    <form onSubmit={handleFeedbackSubmit} noValidate className="space-y-5">
+                      {/* Formspree honeypot field */}
+                      <input
+                        type="text"
+                        name="_gotcha"
+                        value={feedbackGotcha}
+                        onChange={(event) => setFeedbackGotcha(event.target.value)}
+                        tabIndex={-1}
+                        autoComplete="off"
+                        aria-hidden="true"
+                        className="hidden"
+                      />
+
+                      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                        <div>
+                          <label
+                            htmlFor="feedback-app"
+                            className="block text-xs font-medium text-slate-300"
+                          >
+                            App
+                          </label>
+                          <select
+                            id="feedback-app"
+                            name="app"
+                            value={feedbackApp}
+                            onChange={(event) => setFeedbackApp(event.target.value)}
+                            className="mt-1.5 min-h-[44px] w-full rounded-lg border border-slate-700 bg-[#0B0F17] px-3.5 py-2 text-sm text-slate-100 focus:border-[#00F0FF] focus:outline-none"
+                          >
+                            <option value="M13 Studio (General)">M13 Studio (General)</option>
+                            {RELEASES.map((app) => (
+                              <option key={app.id} value={app.title}>
+                                {app.title}
+                              </option>
+                            ))}
+                          </select>
+                        </div>
+
+                        <div>
+                          <span className="block text-xs font-medium text-slate-300">Topic</span>
+                          <div
+                            role="radiogroup"
+                            aria-label="Feedback topic"
+                            className="mt-1.5 grid grid-cols-2 gap-1.5"
+                          >
+                            {FEEDBACK_TOPICS.map((topic) => {
+                              const isSelected = feedbackTopic === topic;
+                              return (
+                                <button
+                                  key={topic}
+                                  type="button"
+                                  role="radio"
+                                  aria-checked={isSelected}
+                                  onClick={() => setFeedbackTopic(topic)}
+                                  className={`min-h-[38px] rounded-lg border px-2.5 py-1.5 text-xs font-medium whitespace-nowrap transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#00F0FF] ${
+                                    isSelected
+                                      ? 'border-[#00F0FF] bg-[#00F0FF]/15 text-[#00F0FF]'
+                                      : 'border-slate-700/80 bg-[#0B0F17] text-slate-300 hover:border-slate-600 hover:text-slate-100'
+                                  }`}
+                                >
+                                  {topic}
+                                </button>
+                              );
+                            })}
+                          </div>
+                        </div>
+                      </div>
+
+                      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                        <div>
+                          <label
+                            htmlFor="feedback-name"
+                            className="block text-xs font-medium text-slate-300"
+                          >
+                            Name <span className="text-slate-500">(optional)</span>
+                          </label>
+                          <input
+                            id="feedback-name"
+                            name="name"
+                            type="text"
+                            value={feedbackName}
+                            onChange={(event) => setFeedbackName(event.target.value)}
+                            placeholder="Your name"
+                            className="mt-1.5 min-h-[44px] w-full rounded-lg border border-slate-700 bg-[#0B0F17] px-3.5 py-2 text-sm text-slate-100 placeholder:text-slate-500 focus:border-[#00F0FF] focus:outline-none"
+                          />
+                        </div>
+
+                        <div>
+                          <label
+                            htmlFor="feedback-email"
+                            className="block text-xs font-medium text-slate-300"
+                          >
+                            Email <span className="text-slate-500">(optional, for reply)</span>
+                          </label>
+                          <input
+                            id="feedback-email"
+                            name="email"
+                            type="email"
+                            value={feedbackEmail}
+                            onChange={(event) => {
+                              setFeedbackEmail(event.target.value);
+                              if (feedbackError) setFeedbackError('');
+                            }}
+                            placeholder="you@example.com"
+                            className="mt-1.5 min-h-[44px] w-full rounded-lg border border-slate-700 bg-[#0B0F17] px-3.5 py-2 text-sm text-slate-100 placeholder:text-slate-500 focus:border-[#00F0FF] focus:outline-none"
+                          />
+                        </div>
+                      </div>
+
+                      <div>
+                        <label
+                          htmlFor="feedback-message"
+                          className="block text-xs font-medium text-slate-300"
+                        >
+                          Message
+                        </label>
+                        <textarea
+                          id="feedback-message"
+                          name="message"
+                          rows={4}
+                          required
+                          value={feedbackMessage}
+                          onChange={(event) => {
+                            setFeedbackMessage(event.target.value);
+                            if (feedbackError) setFeedbackError('');
+                          }}
+                          placeholder="Share your feedback, steps to reproduce a bug, or a feature you'd love to see..."
+                          className="mt-1.5 w-full resize-y rounded-lg border border-slate-700 bg-[#0B0F17] px-3.5 py-2.5 text-sm leading-relaxed text-slate-100 placeholder:text-slate-500 focus:border-[#00F0FF] focus:outline-none"
+                        />
+                      </div>
+
+                      {feedbackStatus === 'error' && feedbackError && (
+                        <div
+                          role="alert"
+                          className="rounded-lg border border-rose-500/40 bg-rose-950/35 px-4 py-3 text-xs leading-relaxed text-rose-300"
+                        >
+                          <p>{feedbackError}</p>
+                        </div>
+                      )}
+
+                      {feedbackStatus === 'unconfigured' && (
+                        <div
+                          role="status"
+                          className="rounded-lg border border-[#00F0FF]/35 bg-[#0B0F17] px-4 py-3 text-xs leading-relaxed text-slate-300"
+                        >
+                          <p>
+                            Online feedback delivery is currently being finalized. Please try
+                            submitting again shortly.
+                          </p>
+                        </div>
+                      )}
+
+                      <div className="flex flex-wrap items-center justify-between gap-4 pt-1">
+                        <span className="text-xs text-slate-500">
+                          Powered by Formspree · Spam protected
+                        </span>
+                        <button
+                          type="submit"
+                          disabled={feedbackStatus === 'submitting'}
+                          className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-lg bg-[#00F0FF] px-5 py-2.5 text-sm font-semibold text-[#0B0F17] whitespace-nowrap shrink-0 transition-all duration-150 hover:bg-[#3BF4FF] active:scale-[0.98] disabled:opacity-60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#00F0FF]"
+                        >
+                          <Send className="h-4 w-4" aria-hidden="true" />
+                          <span>
+                            {feedbackStatus === 'submitting' ? 'Sending...' : 'Send Feedback'}
+                          </span>
+                        </button>
+                      </div>
+                    </form>
+                  )}
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
       </main>
 
       {/* Footer */}
@@ -1088,7 +1554,7 @@ export default function App() {
 
           <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-xs text-slate-400">
             <a
-              href="turbotables/"
+              href="./turbotables/index.html"
               className="whitespace-nowrap transition-colors duration-150 hover:text-[#00F0FF]"
             >
               Turbo Tables
@@ -1106,7 +1572,25 @@ export default function App() {
               ·
             </span>
             <a
-              href="turbotables/privacy-policy.html"
+              href="./money-honey/index.html"
+              className="whitespace-nowrap transition-colors duration-150 hover:text-[#00F0FF]"
+            >
+              Money Honey
+            </a>
+            <span className="text-slate-700" aria-hidden="true">
+              ·
+            </span>
+            <a
+              href="#feedback"
+              className="whitespace-nowrap transition-colors duration-150 hover:text-[#00F0FF]"
+            >
+              Feedback
+            </a>
+            <span className="text-slate-700" aria-hidden="true">
+              ·
+            </span>
+            <a
+              href="./turbotables/privacy-policy.html"
               className="whitespace-nowrap transition-colors duration-150 hover:text-[#00F0FF]"
             >
               Turbo Tables Privacy
@@ -1119,6 +1603,15 @@ export default function App() {
               className="whitespace-nowrap transition-colors duration-150 hover:text-[#00F0FF]"
             >
               T13 Privacy
+            </a>
+            <span className="text-slate-700" aria-hidden="true">
+              ·
+            </span>
+            <a
+              href="./money-honey/privacy-policy.html"
+              className="whitespace-nowrap transition-colors duration-150 hover:text-[#00F0FF]"
+            >
+              Money Honey Privacy
             </a>
             <span className="text-slate-700" aria-hidden="true">
               ·

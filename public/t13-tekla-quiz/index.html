@@ -793,16 +793,6 @@
               with a 100% offline question bank and zero sign-up walls.
             </p>
 
-            <div class="package-box">
-              <div>
-                <span class="package-label">Android Package Identifier</span>
-                <code class="package-id" id="pkg-id">com.m13studio.t13quiz</code>
-              </div>
-              <button type="button" class="btn-secondary btn-compact" id="copy-btn">
-                Copy ID
-              </button>
-            </div>
-
             <div class="actions">
               <a href="#screenshots" class="btn-primary">
                 <span>View Screenshots</span>
@@ -810,8 +800,8 @@
               <a href="./privacy-policy.html" class="btn-secondary">
                 <span>Privacy Policy</span>
               </a>
-              <a href="mailto:m13gameison+turbotables@gmail.com" class="btn-secondary">
-                <span>Contact Support</span>
+              <a href="../index.html?app=t13#feedback" class="btn-secondary">
+                <span>Send Feedback</span>
               </a>
             </div>
           </div>
@@ -1000,8 +990,8 @@
             <span class="spec-val">M13 Studio</span>
           </div>
           <div class="spec-row">
-            <span class="spec-key">Package Name</span>
-            <span class="spec-val spec-val-mono">com.m13studio.t13quiz</span>
+            <span class="spec-key">Platform</span>
+            <span class="spec-val">Android (Google Play)</span>
           </div>
           <div class="spec-row">
             <span class="spec-key">Release Status</span>
@@ -1016,9 +1006,9 @@
             <span class="spec-val">Local Device (SharedPreferences)</span>
           </div>
           <div class="spec-row">
-            <span class="spec-key">Support Contact</span>
-            <a class="spec-val" href="mailto:m13gameison+turbotables@gmail.com" style="color: var(--accent);">
-              m13gameison+turbotables@gmail.com
+            <span class="spec-key">Feedback &amp; Support</span>
+            <a class="spec-val" href="../index.html?app=t13#feedback" style="color: var(--accent);">
+              M13 Studio Feedback Form
             </a>
           </div>
         </div>
@@ -1039,7 +1029,9 @@
         <span aria-hidden="true">·</span>
         <a href="./privacy-policy.html">Privacy Policy</a>
         <span aria-hidden="true">·</span>
-        <span class="build-tag">Build 15</span>
+        <a href="../index.html?app=t13#feedback">Feedback</a>
+        <span aria-hidden="true">·</span>
+        <span class="build-tag">Build 20</span>
       </div>
     </div>
   </footer>
@@ -1059,21 +1051,6 @@
 
   <script>
     (function () {
-      var btn = document.getElementById('copy-btn');
-      var pkg = document.getElementById('pkg-id');
-      if (btn && pkg) {
-        btn.addEventListener('click', function () {
-          var text = pkg.textContent || '';
-          if (navigator.clipboard && navigator.clipboard.writeText) {
-            navigator.clipboard.writeText(text).catch(function () {});
-          }
-          btn.textContent = 'Copied';
-          window.setTimeout(function () {
-            btn.textContent = 'Copy ID';
-          }, 2000);
-        });
-      }
-
       var lightbox = document.getElementById('lightbox');
       var lightboxImg = document.getElementById('lightbox-img');
       var lightboxTitle = document.getElementById('lightbox-title');

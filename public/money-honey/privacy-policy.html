@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="color-scheme" content="light dark" />
+  <title>Privacy Policy — Money Honey: Money Manager | M13 Studio</title>
+  <meta
+    name="description"
+    content="Privacy Policy for Money Honey: Money Manager, a local-first personal expense tracker and budgeting utility by M13 Studio."
+  />
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+  <link rel="alternate icon" href="../favicon.ico" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    :root {
+      --bg: #FFFBF5;
+      --surface: #FFFFFF;
+      --surface-subtle: #FEF7EC;
+      --surface-callout: #FFFBEB;
+      --accent: #D97706;
+      --accent-strong: #B45309;
+      --accent-soft: rgba(217, 119, 6, 0.12);
+      --accent-border: rgba(217, 119, 6, 0.32);
+      --text-primary: #1C1917;
+      --text-secondary: #44403C;
+      --text-muted: #78716C;
+      --border: #E7E5E4;
+      --code-bg: #F5F5F4;
+      --shadow: 0 4px 20px rgba(28, 25, 23, 0.05);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0F1117;
+        --surface: #171B24;
+        --surface-subtle: #1D222E;
+        --surface-callout: rgba(217, 119, 6, 0.11);
+        --accent: #F59E0B;
+        --accent-strong: #FBBF24;
+        --accent-soft: rgba(245, 158, 11, 0.16);
+        --accent-border: rgba(245, 158, 11, 0.36);
+        --text-primary: #F8FAFC;
+        --text-secondary: #CBD5E1;
+        --text-muted: #94A3B8;
+        --border: rgba(148, 163, 184, 0.2);
+        --code-bg: #1E2534;
+        --shadow: 0 8px 28px rgba(0, 0, 0, 0.35);
+      }
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg);
+      color: var(--text-primary);
+    }
+
+    body {
+      margin: 0;
+      padding: 28px 18px 56px;
+      font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.7;
+      background-color: var(--bg);
+      color: var(--text-primary);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .page-wrap {
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    .top-nav {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .nav-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 8px 14px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-primary);
+      font-size: 0.875rem;
+      font-weight: 500;
+      text-decoration: none;
+      cursor: pointer;
+      transition: border-color 150ms ease, color 150ms ease, background-color 150ms ease;
+    }
+
+    .nav-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .nav-btn:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .policy-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 36px 32px;
+      box-shadow: var(--shadow);
+    }
+
+    @media (max-width: 600px) {
+      .policy-card {
+        padding: 24px 20px;
+      }
+    }
+
+    .header-block {
+      border-bottom: 2px solid var(--border);
+      padding-bottom: 20px;
+    }
+
+    .app-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      color: var(--accent);
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin: 8px 0 12px;
+      font-family: "Outfit", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: clamp(1.75rem, 4vw, 2.25rem);
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+    }
+
+    .meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .meta-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 10px;
+      border-radius: 6px;
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      color: var(--accent-strong);
+      font-weight: 600;
+      font-size: 0.82rem;
+    }
+
+    .toc {
+      margin: 24px 0 28px;
+      padding: 18px 20px;
+      border-radius: 10px;
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+    }
+
+    .toc-title {
+      margin: 0 0 10px;
+      font-family: "Outfit", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 0.9rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+      color: var(--text-primary);
+    }
+
+    .toc ol {
+      margin: 0;
+      padding-left: 20px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 6px;
+    }
+
+    @media (min-width: 640px) {
+      .toc ol {
+        grid-template-columns: 1fr 1fr;
+        column-gap: 24px;
+      }
+    }
+
+    .toc a {
+      color: var(--accent-strong);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 500;
+    }
+
+    .toc a:hover {
+      text-decoration: underline;
+    }
+
+    h2 {
+      margin: 34px 0 12px;
+      padding-top: 6px;
+      font-family: "Outfit", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 1.3rem;
+      line-height: 1.3;
+      color: var(--text-primary);
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 8px;
+    }
+
+    h3 {
+      margin: 20px 0 8px;
+      font-family: "Outfit", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 1.02rem;
+      color: var(--text-primary);
+    }
+
+    p {
+      margin: 0 0 14px;
+      color: var(--text-secondary);
+      font-size: 0.96rem;
+    }
+
+    ul {
+      margin: 0 0 16px;
+      padding-left: 22px;
+    }
+
+    li {
+      margin-bottom: 10px;
+      color: var(--text-secondary);
+      font-size: 0.95rem;
+    }
+
+    strong {
+      color: var(--text-primary);
+    }
+
+    a {
+      color: var(--accent-strong);
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+
+    a:hover {
+      color: var(--accent);
+    }
+
+    code {
+      font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.85rem;
+      padding: 2px 6px;
+      border-radius: 5px;
+      background: var(--code-bg);
+      color: var(--text-primary);
+    }
+
+    .callout {
+      margin: 18px 0 22px;
+      padding: 18px 20px;
+      border-radius: 10px;
+      background: var(--surface-callout);
+      border: 1px solid var(--accent-border);
+      border-left: 4px solid var(--accent);
+    }
+
+    .callout-title {
+      margin: 0 0 8px;
+      font-family: "Outfit", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 1.02rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .callout p:last-child,
+    .callout ul:last-child {
+      margin-bottom: 0;
+    }
+
+    .contact-card {
+      margin-top: 14px;
+      padding: 18px 20px;
+      border-radius: 10px;
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+    }
+
+    .contact-card p {
+      margin: 0 0 8px;
+    }
+
+    .contact-card p:last-child {
+      margin-bottom: 0;
+    }
+
+    .page-footer {
+      margin-top: 24px;
+      text-align: center;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-wrap">
+    <div class="top-nav">
+      <a href="./index.html" class="nav-btn" id="back-btn">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M19 12H5" />
+          <path d="M12 19l-7-7 7-7" />
+        </svg>
+        <span>Back to Money Honey</span>
+      </a>
+      <a href="../index.html" class="nav-btn">
+        <span>M13 Studio Hub</span>
+      </a>
+    </div>
+
+    <article class="policy-card">
+      <header class="header-block">
+        <div class="app-kicker">M13 Studio · Google Play Privacy Policy</div>
+        <h1>Privacy Policy — Money Honey: Money Manager</h1>
+        <div class="meta-row">
+          <span class="meta-badge">Effective Date: December 13, 2026</span>
+          <span>Developer / Publisher: <strong>M13 Studio</strong></span>
+        </div>
+      </header>
+
+      <nav class="toc" aria-label="Table of contents">
+        <p class="toc-title">Table of Contents</p>
+        <ol>
+          <li><a href="#overview">Overview &amp; Local-First Design</a></li>
+          <li><a href="#information-collected">Information We Collect &amp; Use</a></li>
+          <li><a href="#third-party-services">Third-Party Services &amp; SDKs</a></li>
+          <li><a href="#data-deletion">Data Retention &amp; Deletion Policy</a></li>
+          <li><a href="#childrens-privacy">Children's Privacy</a></li>
+          <li><a href="#changes-contact">Policy Changes &amp; Contact Us</a></li>
+        </ol>
+      </nav>
+
+      <section id="overview">
+        <h2>1. Overview &amp; Local-First Design</h2>
+        <p>
+          <strong>M13 Studio</strong> ("we," "our," or "us") develops and publishes
+          <strong>Money Honey: Money Manager</strong>, a personal expense tracking and budgeting
+          utility for Android. We respect your financial privacy and have engineered Money Honey
+          with a <strong>local-first architecture</strong>.
+        </p>
+        <div class="callout">
+          <p class="callout-title">Not a Bank, Wallet, or Financial Institution</p>
+          <p>
+            <strong>Money Honey: Money Manager</strong> is strictly a manual personal finance and
+            budgeting tool. The app does <strong>not</strong> connect to bank accounts, access
+            banking credentials, process real money transfers, offer loans or credit, or handle
+            cryptocurrency or investment brokerage services.
+          </p>
+        </div>
+        <p>
+          You can use Money Honey immediately in <strong>Local Mode</strong> without creating an
+          account or signing in. In Local Mode, all of your expenses, monthly budgets, income
+          records, savings "Honey Jars," and bill splits are stored strictly on your Android device
+          and are never transmitted to any M13 Studio server.
+        </p>
+      </section>
+
+      <section id="information-collected">
+        <h2>2. Information We Collect &amp; How It Is Used</h2>
+
+        <h3>A. Financial &amp; Budgeting Entries (User-Provided)</h3>
+        <p>
+          When you use the app, you may enter personal budgeting information including expense logs,
+          transaction amounts, spending categories, <code>#tags</code>, notes, recurring bills,
+          monthly budgets, income entries, savings goals ("Honey Jars"), and split participant
+          names.
+        </p>
+        <ul>
+          <li>
+            <strong>Local Mode (Default):</strong> Stored solely on your device in local app
+            storage. We cannot view or access this data.
+          </li>
+          <li>
+            <strong>Optional Cloud Sync:</strong> Only if you choose to sign in with Google, these
+            entries are synced to your private user database in <strong>Google Cloud Firestore</strong>
+            so you can back up and restore your records across devices.
+          </li>
+        </ul>
+
+        <h3>B. Account Information (Optional Google Sign-In)</h3>
+        <p>
+          Account sign-in is completely optional. If you opt in to Google Sign-In (powered by
+          Android Jetpack Credential Manager and Firebase Authentication), we receive your
+          <strong>name</strong>, <strong>email address</strong>, and <strong>Google account identifier</strong>.
+          This information is used solely to authenticate your session, associate your private
+          Firestore backup with your account, and verify ownership if you submit a data deletion
+          request. We never sell or share your email address with third-party marketers.
+        </p>
+
+        <h3>C. Contacts &amp; Files (Zero-Permission System Access)</h3>
+        <ul>
+          <li>
+            <strong>Contacts for Bill Splits:</strong> Money Honey uses Android's built-in system
+            <strong>Contact Picker</strong>. You manually choose an individual contact name for a
+            bill split; the app does <strong>not</strong> request broad contact list permissions and
+            never reads, indexes, or uploads your address book.
+          </li>
+          <li>
+            <strong>PDF Exports:</strong> Money Honey uses Android's
+            <strong>Storage Access Framework (SAF)</strong> so you can export A4 PDF reports
+            directly to a folder or storage provider you choose. The app does not scan or access
+            unrelated files on your device.
+          </li>
+        </ul>
+
+        <h3>D. Local Notifications</h3>
+        <p>
+          If you opt in to reminders (<code>POST_NOTIFICATIONS</code>), the app schedules optional
+          local reminders for daily spending check-ins and monthly budget reports. These
+          notifications are generated and processed entirely on your device.
+        </p>
+      </section>
+
+      <section id="third-party-services">
+        <h2>3. Third-Party Services &amp; SDKs</h2>
+        <p>
+          To provide optional cloud sync, free-tier ad support, and Pro subscriptions, Money Honey
+          integrates the following Google services. Each service processes limited data in
+          accordance with Google's own privacy policies:
+        </p>
+        <ul>
+          <li>
+            <strong>Google Firebase (Authentication &amp; Cloud Firestore):</strong> Used solely for
+            optional Google Sign-In and private cloud backup/sync. All data synced between your
+            device and Firestore is encrypted in transit via HTTPS/TLS.
+            <br />
+            Privacy details:
+            <a href="https://firebase.google.com/support/privacy" target="_blank" rel="noopener noreferrer">Firebase Privacy &amp; Security</a>
+            ·
+            <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google Privacy Policy</a>
+          </li>
+          <li>
+            <strong>Google Mobile Ads (AdMob):</strong> Shown only to free-tier users—specifically
+            an anchored adaptive banner on the Home tab and an interstitial ad after every 4th saved
+            transaction. AdMob may collect device identifiers (such as the Android Advertising ID),
+            IP address, and ad interaction diagnostics for ad delivery, frequency capping, and fraud
+            prevention. <strong>Pro subscribers are 100% ad-free, and the AdMob SDK is not initialized for Pro accounts.</strong>
+            <br />
+            Privacy details:
+            <a href="https://policies.google.com/technologies/ads" target="_blank" rel="noopener noreferrer">Google Advertising Privacy</a>
+            ·
+            <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google Privacy Policy</a>
+          </li>
+          <li>
+            <strong>Google Play Billing:</strong> Used to process and verify the optional
+            <code>pro_monthly_subscription</code>. All payment methods, billing details, and
+            subscription renewals are handled exclusively by Google Play; M13 Studio never receives,
+            processes, or stores your credit card or payment credentials.
+            <br />
+            Privacy details:
+            <a href="https://payments.google.com/payments/apis-secure/get_legal_document?ldo=0&ldt=privacynotice" target="_blank" rel="noopener noreferrer">Google Payments Privacy Notice</a>
+            ·
+            <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google Privacy Policy</a>
+          </li>
+        </ul>
+      </section>
+
+      <section id="data-deletion">
+        <h2>4. Data Retention &amp; Account / Data Deletion Policy</h2>
+        <p>
+          We retain optional cloud-synced records only for as long as your account remains active or
+          until you request deletion. You remain in full control of your data at all times:
+        </p>
+
+        <div class="callout">
+          <p class="callout-title">How to Permanently Delete Your Data</p>
+          <ul>
+            <li>
+              <strong>Local Device Data:</strong> You can erase all local records at any time by
+              clearing app data inside the app, clearing storage in your Android System Settings, or
+              uninstalling <strong>Money Honey: Money Manager</strong>.
+            </li>
+            <li>
+              <strong>Cloud Account &amp; Firestore Data:</strong> If you signed in with Google, you
+              can request permanent deletion of your Firebase Authentication account and all
+              associated Cloud Firestore data at any time by:
+              <ul>
+                <li>Using the in-app account deletion option (when available in Settings), or</li>
+                <li>
+                  Emailing <code>[Insert Support Email]</code> from your registered Google email
+                  address with the subject line
+                  <code>"Account Deletion Request - Money Honey"</code>, or submitting a request via
+                  our <a href="../index.html?app=money-honey#feedback">M13 Studio Feedback &amp; Support Form</a>.
+                </li>
+              </ul>
+              Upon verifying account ownership, <strong>all cloud account and Firestore data is permanently deleted within 7 days</strong>.
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="childrens-privacy">
+        <h2>5. Children's Privacy</h2>
+        <p>
+          <strong>Money Honey: Money Manager</strong> is intended for general audiences aged
+          <strong>13 and older</strong> and is not directed at children under the age of 13. We do
+          not knowingly collect personal information from children under 13. If you believe a child
+          under 13 has provided personal information through optional Google Sign-In, please contact
+          us so we can promptly delete the account and associated cloud records.
+        </p>
+      </section>
+
+      <section id="changes-contact">
+        <h2>6. Changes to This Policy &amp; Contact Us</h2>
+        <p>
+          We may update this Privacy Policy from time to time to reflect app improvements, SDK
+          updates, or legal and Google Play policy changes. Any revisions will be posted directly on
+          this page with an updated Effective Date.
+        </p>
+        <p>
+          If you have any questions, privacy inquiries, or account deletion requests regarding
+          <strong>Money Honey: Money Manager</strong>, please contact M13 Studio:
+        </p>
+        <div class="contact-card">
+          <p><strong>Developer / Publisher:</strong> M13 Studio</p>
+          <p><strong>App:</strong> Money Honey: Money Manager</p>
+          <p><strong>Support Email:</strong> <code>[Insert Support Email]</code></p>
+          <p>
+            <strong>Online Contact:</strong>
+            <a href="../index.html?app=money-honey#feedback">M13 Studio Feedback &amp; Support Form</a>
+          </p>
+        </div>
+      </section>
+    </article>
+
+    <footer class="page-footer">
+      &copy; 2026 M13 Studio. All rights reserved.
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      var backBtn = document.getElementById('back-btn');
+      if (!backBtn) return;
+      backBtn.addEventListener('click', function (event) {
+        try {
+          if (
+            document.referrer &&
+            new window.URL(document.referrer).origin === window.location.origin
+          ) {
+            event.preventDefault();
+            window.history.back();
+          }
+        } catch (e) {
+          // Fallback to default href="./index.html"
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

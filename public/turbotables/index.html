@@ -619,7 +619,7 @@
 <body>
   <nav class="topbar" aria-label="Primary navigation">
     <div class="container topbar-inner">
-      <a href="../" class="brand">
+      <a href="../index.html" class="brand">
         <svg class="brand-logo" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
           <path d="M12 3H52L61 12V52L52 61H12L3 52V12L12 3Z" fill="#131B2E" stroke="#334155" stroke-width="1.5" />
           <path d="M45 3H52L61 12V19" stroke="#00F0FF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
@@ -633,19 +633,19 @@
         <span>M13 Studio</span>
       </a>
       <div class="nav-links">
-        <a href="../">All Apps</a>
+        <a href="../index.html">All Apps</a>
         <a href="#screenshots">Screenshots</a>
         <a href="#highlights">Highlights</a>
         <a href="#details">App Details</a>
       </div>
-      <a href="privacy-policy.html" class="btn-primary btn-compact">Privacy Policy</a>
+      <a href="./privacy-policy.html" class="btn-primary btn-compact">Privacy Policy</a>
     </div>
   </nav>
 
   <main>
     <header class="hero">
       <div class="container">
-        <a href="../" class="back-link">
+        <a href="../index.html" class="back-link">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M19 12H5" />
             <path d="M12 19l-7-7 7-7" />
@@ -682,25 +682,15 @@
               tracking, and instant offline play.
             </p>
 
-            <div class="package-box">
-              <div>
-                <span class="package-label">Android Package Identifier</span>
-                <code class="package-id" id="pkg-id">com.m13studio.turbotables.speedrun</code>
-              </div>
-              <button type="button" class="btn-secondary btn-compact" id="copy-btn">
-                Copy ID
-              </button>
-            </div>
-
             <div class="actions">
               <a href="#screenshots" class="btn-primary">
                 <span>View Screenshots</span>
               </a>
-              <a href="privacy-policy.html" class="btn-secondary">
+              <a href="./privacy-policy.html" class="btn-secondary">
                 <span>Privacy Policy</span>
               </a>
-              <a href="mailto:m13gameison+turbotables@gmail.com" class="btn-secondary">
-                <span>Contact Support</span>
+              <a href="../index.html?app=turbotables#feedback" class="btn-secondary">
+                <span>Send Feedback</span>
               </a>
             </div>
           </div>
@@ -847,8 +837,8 @@
             <span class="spec-val">M13 Studio</span>
           </div>
           <div class="spec-row">
-            <span class="spec-key">Package Name</span>
-            <span class="spec-val spec-val-mono">com.m13studio.turbotables.speedrun</span>
+            <span class="spec-key">Platform</span>
+            <span class="spec-val">Android (Google Play)</span>
           </div>
           <div class="spec-row">
             <span class="spec-key">Data Collection</span>
@@ -863,9 +853,9 @@
             <span class="spec-val">Fully Offline Capable</span>
           </div>
           <div class="spec-row">
-            <span class="spec-key">Support Contact</span>
-            <a class="spec-val" href="mailto:m13gameison+turbotables@gmail.com" style="color: var(--accent);">
-              m13gameison+turbotables@gmail.com
+            <span class="spec-key">Feedback &amp; Support</span>
+            <a class="spec-val" href="../index.html?app=turbotables#feedback" style="color: var(--accent);">
+              M13 Studio Feedback Form
             </a>
           </div>
         </div>
@@ -877,11 +867,13 @@
     <div class="container footer-inner">
       <div>&copy; 2026 M13 Studio. All rights reserved.</div>
       <div class="footer-links">
-        <a href="../">M13 Studio Hub</a>
+        <a href="../index.html">M13 Studio Hub</a>
         <span aria-hidden="true">·</span>
-        <a href="privacy-policy.html">Privacy Policy</a>
+        <a href="./privacy-policy.html">Privacy Policy</a>
         <span aria-hidden="true">·</span>
-        <span class="build-tag">Build 10</span>
+        <a href="../index.html?app=turbotables#feedback">Feedback</a>
+        <span aria-hidden="true">·</span>
+        <span class="build-tag">Build 20</span>
       </div>
     </div>
   </footer>
@@ -901,21 +893,6 @@
 
   <script>
     (function () {
-      var btn = document.getElementById('copy-btn');
-      var pkg = document.getElementById('pkg-id');
-      if (btn && pkg) {
-        btn.addEventListener('click', function () {
-          var text = pkg.textContent || '';
-          if (navigator.clipboard && navigator.clipboard.writeText) {
-            navigator.clipboard.writeText(text).catch(function () {});
-          }
-          btn.textContent = 'Copied';
-          window.setTimeout(function () {
-            btn.textContent = 'Copy ID';
-          }, 2000);
-        });
-      }
-
       var lightbox = document.getElementById('lightbox');
       var lightboxImg = document.getElementById('lightbox-img');
       var lightboxTitle = document.getElementById('lightbox-title');

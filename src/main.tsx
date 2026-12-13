@@ -44,9 +44,8 @@ class AppErrorBoundary extends React.Component<
                   A 3-lane multiplication speed runner engineered with zero ads and offline-first
                   speed.
                 </p>
-                <code className="m13-fallback-pkg">com.m13studio.turbotables.speedrun</code>
                 <div className="m13-fallback-actions">
-                  <a className="m13-fallback-btn" href="./turbotables/">
+                  <a className="m13-fallback-btn" href="./turbotables/index.html">
                     Overview
                   </a>
                   <a
@@ -64,7 +63,6 @@ class AppErrorBoundary extends React.Component<
                   Master Tekla Structures with 3,632 verified detailing questions across 20
                   structured chapters.
                 </p>
-                <code className="m13-fallback-pkg">com.m13studio.t13quiz</code>
                 <div className="m13-fallback-actions">
                   <a className="m13-fallback-btn" href="./t13-tekla-quiz/index.html">
                     View App
@@ -72,6 +70,25 @@ class AppErrorBoundary extends React.Component<
                   <a
                     className="m13-fallback-btn m13-fallback-btn-sec"
                     href="./t13-tekla-quiz/privacy-policy.html"
+                  >
+                    Privacy Policy
+                  </a>
+                </div>
+              </article>
+
+              <article className="m13-fallback-card">
+                <h2>Money Honey: Money Manager</h2>
+                <p>
+                  Local-first personal expense tracker with Honey Jar savings goals, bill splits,
+                  and A4 PDF reports.
+                </p>
+                <div className="m13-fallback-actions">
+                  <a className="m13-fallback-btn" href="./money-honey/index.html">
+                    View App
+                  </a>
+                  <a
+                    className="m13-fallback-btn m13-fallback-btn-sec"
+                    href="./money-honey/privacy-policy.html"
                   >
                     Privacy Policy
                   </a>
