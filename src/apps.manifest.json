@@ -1,0 +1,66 @@
+{
+  "studioName": "M13 Studio",
+  "apps": [
+    {
+      "id": "turbo-tables",
+      "slug": "turbotables",
+      "title": "Turbo Tables : Speed run",
+      "shortTitle": "Turbo Tables",
+      "status": "published",
+      "category": "Arcade & Mental Math",
+      "platform": "Google Play · Android",
+      "summary": "A 3-lane multiplication speed runner featuring unlockable heroes, tables 1–25 plus Mixed Mode, and Slow or Normal pacing—engineered with zero ads and offline-first speed.",
+      "highlights": [
+        "Tables 1–25 & Mixed Mode",
+        "6 Unlockable Heroes",
+        "Zero Ads · Offline Ready"
+      ],
+      "overviewLabel": "Overview",
+      "routes": {
+        "overview": "turbotables/index.html",
+        "privacyPolicy": "turbotables/privacy-policy.html"
+      }
+    },
+    {
+      "id": "t13-tekla-quiz",
+      "slug": "t13-tekla-quiz",
+      "title": "T13: Quiz on Tekla Structures",
+      "shortTitle": "T13 Tekla Quiz",
+      "status": "published",
+      "statusBadge": "Closed Testing on Google Play",
+      "category": "Structural BIM & Engineering",
+      "platform": "Google Play · Android",
+      "summary": "Master Tekla Structures with 3,632 verified detailing questions across 20 structured chapters.",
+      "highlights": [
+        "3,632 Verified Questions",
+        "20 Chapters · Offline Bank",
+        "30s Speed Drill"
+      ],
+      "overviewLabel": "View App",
+      "routes": {
+        "overview": "t13-tekla-quiz/index.html",
+        "privacyPolicy": "t13-tekla-quiz/privacy-policy.html"
+      }
+    },
+    {
+      "id": "money-honey",
+      "slug": "money-honey",
+      "title": "Money Honey: Money Manager",
+      "shortTitle": "Money Honey",
+      "status": "published",
+      "category": "Personal Finance & Budgeting",
+      "platform": "Google Play · Android",
+      "summary": "Local-first personal expense tracker with Honey Jar savings goals, bill splits, A4 PDF reports, and optional encrypted cloud sync—no bank linking required.",
+      "highlights": [
+        "Local-First · No Bank Linking",
+        "Honey Jars & Bill Splits",
+        "A4 PDF Export · Optional Sync"
+      ],
+      "overviewLabel": "View App",
+      "routes": {
+        "overview": "money-honey/index.html",
+        "privacyPolicy": "money-honey/privacy-policy.html"
+      }
+    }
+  ]
+}

@@ -18,8 +18,9 @@ import {
   X,
   Zap,
 } from 'lucide-react';
+import appManifest from './apps.manifest.json';
 
-const BUILD_NUMBER = 20;
+const BUILD_NUMBER = 21;
 const RAW_FORMSPREE_ENDPOINT = (import.meta.env.VITE_FORMSPREE_ENDPOINT ?? '').trim();
 
 function resolveFormspreeUrl(raw: string): string | null {
@@ -35,8 +36,19 @@ function resolveFormspreeUrl(raw: string): string | null {
 
 const FORMSPREE_URL = resolveFormspreeUrl(RAW_FORMSPREE_ENDPOINT);
 
-type FeedbackTopic = 'Feedback' | 'Bug Report' | 'Feature Idea' | 'Question';
-const FEEDBACK_TOPICS: FeedbackTopic[] = ['Feedback', 'Bug Report', 'Feature Idea', 'Question'];
+type FeedbackTopic =
+  | 'Feedback'
+  | 'Bug Report'
+  | 'Feature Idea'
+  | 'Question'
+  | 'Account / Data Deletion';
+const FEEDBACK_TOPICS: FeedbackTopic[] = [
+  'Feedback',
+  'Bug Report',
+  'Feature Idea',
+  'Question',
+  'Account / Data Deletion',
+];
 
 type ReleaseFilter = 'all' | 'published' | 'upcoming';
 
@@ -105,51 +117,29 @@ const T13_SCREENSHOTS: AppScreenshot[] = [
   },
 ];
 
+const SCREENSHOTS_BY_APP_ID: Record<string, AppScreenshot[]> = {
+  'turbo-tables': TURBO_TABLES_SCREENSHOTS,
+  't13-tekla-quiz': T13_SCREENSHOTS,
+};
+
+const MANIFEST_RELEASES: ReleaseItem[] = appManifest.apps.map((entry) => ({
+  id: entry.id,
+  slug: entry.slug,
+  title: entry.title,
+  status: 'published',
+  statusBadge: 'statusBadge' in entry ? entry.statusBadge : undefined,
+  category: entry.category,
+  platform: entry.platform,
+  summary: entry.summary,
+  highlights: entry.highlights,
+  screenshots: SCREENSHOTS_BY_APP_ID[entry.id],
+  overviewHref: `./${entry.routes.overview}`,
+  overviewLabel: entry.overviewLabel,
+  privacyHref: `./${entry.routes.privacyPolicy}`,
+}));
+
 const RELEASES: ReleaseItem[] = [
-  {
-    id: 'turbo-tables',
-    slug: 'turbotables',
-    title: 'Turbo Tables : Speed run',
-    status: 'published',
-    category: 'Arcade & Mental Math',
-    platform: 'Google Play · Android',
-    summary:
-      'A 3-lane multiplication speed runner featuring unlockable heroes, tables 1–25 plus Mixed Mode, and Slow or Normal pacing—engineered with zero ads and offline-first speed.',
-    highlights: ['Tables 1–25 & Mixed Mode', '6 Unlockable Heroes', 'Zero Ads · Offline Ready'],
-    screenshots: TURBO_TABLES_SCREENSHOTS,
-    overviewHref: './turbotables/index.html',
-    privacyHref: './turbotables/privacy-policy.html',
-  },
-  {
-    id: 't13-tekla-quiz',
-    slug: 't13-tekla-quiz',
-    title: 'T13: Quiz on Tekla Structures',
-    status: 'published',
-    statusBadge: 'Closed Testing on Google Play',
-    category: 'Structural BIM & Engineering',
-    platform: 'Google Play · Android',
-    summary:
-      'Master Tekla Structures with 3,632 verified detailing questions across 20 structured chapters.',
-    highlights: ['3,632 Verified Questions', '20 Chapters · Offline Bank', '30s Speed Drill'],
-    screenshots: T13_SCREENSHOTS,
-    overviewHref: './t13-tekla-quiz/index.html',
-    overviewLabel: 'View App',
-    privacyHref: './t13-tekla-quiz/privacy-policy.html',
-  },
-  {
-    id: 'money-honey',
-    slug: 'money-honey',
-    title: 'Money Honey: Money Manager',
-    status: 'published',
-    category: 'Personal Finance & Budgeting',
-    platform: 'Google Play · Android',
-    summary:
-      'Local-first personal expense tracker with Honey Jar savings goals, bill splits, A4 PDF reports, and optional encrypted cloud sync—no bank linking required.',
-    highlights: ['Local-First · No Bank Linking', 'Honey Jars & Bill Splits', 'A4 PDF Export · Optional Sync'],
-    overviewHref: './money-honey/index.html',
-    overviewLabel: 'View App',
-    privacyHref: './money-honey/privacy-policy.html',
-  },
+  ...MANIFEST_RELEASES,
   {
     id: 'upcoming-app',
     title: 'Upcoming App',
@@ -630,19 +620,36 @@ export default function App() {
   const [notifySubmitting, setNotifySubmitting] = useState(false);
   const [notifySubmitted, setNotifySubmitted] = useState(false);
 
-  // Formspree feedback state
+  // Formspree feedback state (driven dynamically from apps.manifest.json)
   const [feedbackApp, setFeedbackApp] = useState<string>(() => {
     try {
-      const param = new URLSearchParams(window.location.search).get('app');
-      if (param === 'turbotables') return 'Turbo Tables : Speed run';
+      const param = (new URLSearchParams(window.location.search).get('app') ?? '').toLowerCase();
       if (param === 't13') return 'T13: Quiz on Tekla Structures';
-      if (param === 'money-honey') return 'Money Honey: Money Manager';
+      const matched = appManifest.apps.find(
+        (entry) => entry.slug.toLowerCase() === param || entry.id.toLowerCase() === param
+      );
+      if (matched) return matched.title;
     } catch {
       // Ignore URL parsing issues on legacy browsers
     }
     return 'M13 Studio (General)';
   });
-  const [feedbackTopic, setFeedbackTopic] = useState<FeedbackTopic>('Feedback');
+  const [feedbackTopic, setFeedbackTopic] = useState<FeedbackTopic>(() => {
+    try {
+      const topicParam = (
+        new URLSearchParams(window.location.search).get('topic') ?? ''
+      ).toLowerCase();
+      if (topicParam === 'deletion' || topicParam === 'delete-account') {
+        return 'Account / Data Deletion';
+      }
+      if (topicParam === 'bug') return 'Bug Report';
+      if (topicParam === 'feature') return 'Feature Idea';
+      if (topicParam === 'question') return 'Question';
+    } catch {
+      // Ignore URL parsing issues on legacy browsers
+    }
+    return 'Feedback';
+  });
   const [feedbackName, setFeedbackName] = useState('');
   const [feedbackEmail, setFeedbackEmail] = useState('');
   const [feedbackMessage, setFeedbackMessage] = useState('');
@@ -744,9 +751,20 @@ export default function App() {
 
     const trimmedEmail = feedbackEmail.trim();
     const trimmedMessage = feedbackMessage.trim();
+    const isDeletionRequest = feedbackTopic === 'Account / Data Deletion';
+
+    if (isDeletionRequest && !trimmedEmail) {
+      setFeedbackError('Please enter your registered email address so we can verify your account.');
+      setFeedbackStatus('error');
+      return;
+    }
 
     if (trimmedEmail && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(trimmedEmail)) {
-      setFeedbackError('Please enter a valid email address, or leave it blank.');
+      setFeedbackError(
+        isDeletionRequest
+          ? 'Please enter a valid registered email address.'
+          : 'Please enter a valid email address, or leave it blank.'
+      );
       setFeedbackStatus('error');
       return;
     }
@@ -1413,14 +1431,20 @@ export default function App() {
                           >
                             {FEEDBACK_TOPICS.map((topic) => {
                               const isSelected = feedbackTopic === topic;
+                              const isFullWidth = topic === 'Account / Data Deletion';
                               return (
                                 <button
                                   key={topic}
                                   type="button"
                                   role="radio"
                                   aria-checked={isSelected}
-                                  onClick={() => setFeedbackTopic(topic)}
+                                  onClick={() => {
+                                    setFeedbackTopic(topic);
+                                    if (feedbackError) setFeedbackError('');
+                                  }}
                                   className={`min-h-[38px] rounded-lg border px-2.5 py-1.5 text-xs font-medium whitespace-nowrap transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#00F0FF] ${
+                                    isFullWidth ? 'col-span-2' : ''
+                                  } ${
                                     isSelected
                                       ? 'border-[#00F0FF] bg-[#00F0FF]/15 text-[#00F0FF]'
                                       : 'border-slate-700/80 bg-[#0B0F17] text-slate-300 hover:border-slate-600 hover:text-slate-100'
@@ -1458,18 +1482,28 @@ export default function App() {
                             htmlFor="feedback-email"
                             className="block text-xs font-medium text-slate-300"
                           >
-                            Email <span className="text-slate-500">(optional, for reply)</span>
+                            Email{' '}
+                            {feedbackTopic === 'Account / Data Deletion' ? (
+                              <span className="text-[#00F0FF]">(required for verification)</span>
+                            ) : (
+                              <span className="text-slate-500">(optional, for reply)</span>
+                            )}
                           </label>
                           <input
                             id="feedback-email"
                             name="email"
                             type="email"
+                            required={feedbackTopic === 'Account / Data Deletion'}
                             value={feedbackEmail}
                             onChange={(event) => {
                               setFeedbackEmail(event.target.value);
                               if (feedbackError) setFeedbackError('');
                             }}
-                            placeholder="you@example.com"
+                            placeholder={
+                              feedbackTopic === 'Account / Data Deletion'
+                                ? 'Registered Google account email'
+                                : 'you@example.com'
+                            }
                             className="mt-1.5 min-h-[44px] w-full rounded-lg border border-slate-700 bg-[#0B0F17] px-3.5 py-2 text-sm text-slate-100 placeholder:text-slate-500 focus:border-[#00F0FF] focus:outline-none"
                           />
                         </div>
@@ -1492,7 +1526,11 @@ export default function App() {
                             setFeedbackMessage(event.target.value);
                             if (feedbackError) setFeedbackError('');
                           }}
-                          placeholder="Share your feedback, steps to reproduce a bug, or a feature you'd love to see..."
+                          placeholder={
+                            feedbackTopic === 'Account / Data Deletion'
+                              ? 'Confirm you would like your cloud account and synced data permanently deleted within 7 days.'
+                              : "Share your feedback, steps to reproduce a bug, or a feature you'd love to see..."
+                          }
                           className="mt-1.5 w-full resize-y rounded-lg border border-slate-700 bg-[#0B0F17] px-3.5 py-2.5 text-sm leading-relaxed text-slate-100 placeholder:text-slate-500 focus:border-[#00F0FF] focus:outline-none"
                         />
                       </div>
@@ -1553,33 +1591,19 @@ export default function App() {
           </div>
 
           <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-xs text-slate-400">
-            <a
-              href="./turbotables/index.html"
-              className="whitespace-nowrap transition-colors duration-150 hover:text-[#00F0FF]"
-            >
-              Turbo Tables
-            </a>
-            <span className="text-slate-700" aria-hidden="true">
-              ·
-            </span>
-            <a
-              href="./t13-tekla-quiz/index.html"
-              className="whitespace-nowrap transition-colors duration-150 hover:text-[#00F0FF]"
-            >
-              T13 Tekla Quiz
-            </a>
-            <span className="text-slate-700" aria-hidden="true">
-              ·
-            </span>
-            <a
-              href="./money-honey/index.html"
-              className="whitespace-nowrap transition-colors duration-150 hover:text-[#00F0FF]"
-            >
-              Money Honey
-            </a>
-            <span className="text-slate-700" aria-hidden="true">
-              ·
-            </span>
+            {appManifest.apps.map((app) => (
+              <React.Fragment key={app.id}>
+                <a
+                  href={`./${app.routes.overview}`}
+                  className="whitespace-nowrap transition-colors duration-150 hover:text-[#00F0FF]"
+                >
+                  {app.shortTitle}
+                </a>
+                <span className="text-slate-700" aria-hidden="true">
+                  ·
+                </span>
+              </React.Fragment>
+            ))}
             <a
               href="#feedback"
               className="whitespace-nowrap transition-colors duration-150 hover:text-[#00F0FF]"
@@ -1589,33 +1613,19 @@ export default function App() {
             <span className="text-slate-700" aria-hidden="true">
               ·
             </span>
-            <a
-              href="./turbotables/privacy-policy.html"
-              className="whitespace-nowrap transition-colors duration-150 hover:text-[#00F0FF]"
-            >
-              Turbo Tables Privacy
-            </a>
-            <span className="text-slate-700" aria-hidden="true">
-              ·
-            </span>
-            <a
-              href="./t13-tekla-quiz/privacy-policy.html"
-              className="whitespace-nowrap transition-colors duration-150 hover:text-[#00F0FF]"
-            >
-              T13 Privacy
-            </a>
-            <span className="text-slate-700" aria-hidden="true">
-              ·
-            </span>
-            <a
-              href="./money-honey/privacy-policy.html"
-              className="whitespace-nowrap transition-colors duration-150 hover:text-[#00F0FF]"
-            >
-              Money Honey Privacy
-            </a>
-            <span className="text-slate-700" aria-hidden="true">
-              ·
-            </span>
+            {appManifest.apps.map((app) => (
+              <React.Fragment key={`${app.id}-privacy`}>
+                <a
+                  href={`./${app.routes.privacyPolicy}`}
+                  className="whitespace-nowrap transition-colors duration-150 hover:text-[#00F0FF]"
+                >
+                  {app.shortTitle} Privacy
+                </a>
+                <span className="text-slate-700" aria-hidden="true">
+                  ·
+                </span>
+              </React.Fragment>
+            ))}
             <span className="font-mono tabular-nums text-slate-500">
               Build {BUILD_NUMBER}
             </span>

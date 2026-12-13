@@ -27,11 +27,19 @@ jobs:
           node-version: '24'
           package-manager-cache: false
 
+      - name: Configure GitHub Pages
+        id: pages
+        uses: actions/configure-pages@v5
+
       - name: Install dependencies
         run: npm install --legacy-peer-deps --no-audit --no-fund
 
-      - name: Build static site
+      - name: Type-check codebase
+        run: npm run lint
+
+      - name: Build static site and verify all links & Play Console URLs
         env:
+          SITE_BASE_URL: ${{ steps.pages.outputs.base_url }}
           VITE_FORMSPREE_ENDPOINT: ${{ vars.VITE_FORMSPREE_ENDPOINT || secrets.VITE_FORMSPREE_ENDPOINT }}
         run: npm run build
 
