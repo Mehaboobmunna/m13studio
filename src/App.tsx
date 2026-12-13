@@ -18,7 +18,7 @@ import {
   Zap,
 } from 'lucide-react';
 
-const BUILD_NUMBER = 14;
+const BUILD_NUMBER = 15;
 
 type ReleaseFilter = 'all' | 'published' | 'upcoming';
 
@@ -557,7 +557,7 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen bg-[#0B0F17] text-slate-100 flex flex-col">
+    <div className="min-h-screen overflow-x-hidden bg-[#0B0F17] text-slate-100 flex flex-col">
       {/* Subtle architectural top glow */}
       <div
         className="pointer-events-none fixed inset-x-0 top-0 h-[420px] bg-[radial-gradient(ellipse_60%_50%_at_50%_-10%,rgba(0,240,255,0.09),transparent_70%)]"
@@ -569,7 +569,7 @@ export default function App() {
         aria-label="Primary navigation"
         className="sticky top-0 z-40 border-b border-white/[0.07] bg-[#0B0F17]/90 backdrop-blur-md"
       >
-        <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-8 px-6">
+        <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-4 sm:gap-8 sm:px-6">
           <a
             href="#top"
             className="inline-flex items-center gap-2.5 font-display text-lg font-bold tracking-tight text-slate-50 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#00F0FF]"

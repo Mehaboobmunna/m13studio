@@ -2,7 +2,11 @@
 <html lang="en" class="dark scroll-smooth">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#0B0F17" />
+    <meta name="color-scheme" content="dark" />
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+    <meta http-equiv="Pragma" content="no-cache" />
     <title>M13 Studio — Fast, Lightweight Mobile Apps &amp; Games</title>
     <meta
       name="description"
@@ -23,9 +27,243 @@
       href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap"
       rel="stylesheet"
     />
+    <style>
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        min-height: 100%;
+        background-color: #0B0F17;
+        color: #F1F5F9;
+        font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        -webkit-text-size-adjust: 100%;
+        overflow-x: hidden;
+      }
+
+      .m13-fallback {
+        min-height: 100vh;
+        background-color: #0B0F17;
+        color: #F1F5F9;
+        padding: 32px 20px 48px;
+        box-sizing: border-box;
+      }
+
+      .m13-fallback-wrap {
+        max-width: 720px;
+        margin: 0 auto;
+      }
+
+      .m13-fallback-header {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        padding-bottom: 24px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      }
+
+      .m13-fallback-badge {
+        width: 48px;
+        height: 48px;
+        border-radius: 10px;
+        background: #131B2E;
+        border: 1px solid rgba(0, 240, 255, 0.45);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-family: "Outfit", -apple-system, BlinkMacSystemFont, sans-serif;
+        font-weight: 800;
+        font-size: 18px;
+        letter-spacing: -0.03em;
+        flex-shrink: 0;
+      }
+
+      .m13-fallback-badge span {
+        color: #00F0FF;
+      }
+
+      .m13-fallback-title {
+        margin: 0;
+        font-family: "Outfit", -apple-system, BlinkMacSystemFont, sans-serif;
+        font-size: 28px;
+        font-weight: 700;
+        color: #F8FAFC;
+      }
+
+      .m13-fallback-tagline {
+        margin: 6px 0 0;
+        font-size: 15px;
+        color: #00F0FF;
+      }
+
+      .m13-fallback-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 16px;
+        margin-top: 28px;
+      }
+
+      .m13-fallback-card {
+        background: #131B2E;
+        border: 1px solid rgba(148, 163, 184, 0.24);
+        border-radius: 16px;
+        padding: 20px;
+      }
+
+      .m13-fallback-card h2 {
+        margin: 0;
+        font-family: "Outfit", -apple-system, BlinkMacSystemFont, sans-serif;
+        font-size: 20px;
+        font-weight: 700;
+        color: #F8FAFC;
+      }
+
+      .m13-fallback-card p {
+        margin: 10px 0 0;
+        font-size: 14px;
+        line-height: 1.6;
+        color: #CBD5E1;
+      }
+
+      .m13-fallback-pkg {
+        display: block;
+        margin-top: 12px;
+        font-family: "JetBrains Mono", ui-monospace, monospace;
+        font-size: 12px;
+        color: #00F0FF;
+        word-break: break-all;
+      }
+
+      .m13-fallback-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-top: 16px;
+      }
+
+      .m13-fallback-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 42px;
+        padding: 10px 16px;
+        border-radius: 8px;
+        font-size: 14px;
+        font-weight: 600;
+        text-decoration: none;
+        background: #00F0FF;
+        color: #0B0F17;
+      }
+
+      .m13-fallback-btn-sec {
+        background: #0B0F17;
+        color: #F1F5F9;
+        border: 1px solid rgba(148, 163, 184, 0.35);
+        font-weight: 500;
+      }
+
+      .m13-fallback-footer {
+        margin-top: 32px;
+        padding-top: 18px;
+        border-top: 1px solid rgba(255, 255, 255, 0.08);
+        font-size: 12px;
+        color: #94A3B8;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 10px;
+      }
+    </style>
+    <script>
+      (function () {
+        if (typeof window.queueMicrotask !== 'function') {
+          window.queueMicrotask = function (cb) {
+            Promise.resolve().then(cb);
+          };
+        }
+
+        try {
+          var p = window.location.pathname;
+          if (p && p !== '/' && p.charAt(p.length - 1) !== '/' && !/\.[^/]+$/.test(p)) {
+            window.location.replace(p + '/' + window.location.search + window.location.hash);
+            return;
+          }
+        } catch (e) {}
+
+        window.addEventListener(
+          'error',
+          function (event) {
+            var target = event && event.target;
+            if (
+              target &&
+              target.tagName === 'SCRIPT' &&
+              target.src &&
+              target.src.indexOf('/assets/') !== -1
+            ) {
+              try {
+                if (!window.sessionStorage.getItem('m13_asset_reload')) {
+                  window.sessionStorage.setItem('m13_asset_reload', '1');
+                  window.location.reload();
+                }
+              } catch (err) {}
+            }
+          },
+          true
+        );
+      })();
+    </script>
   </head>
   <body class="bg-[#0B0F17] text-slate-100 antialiased selection:bg-[#00F0FF]/20 selection:text-[#00F0FF]">
-    <div id="root"></div>
+    <div id="root">
+      <div class="m13-fallback">
+        <div class="m13-fallback-wrap">
+          <header class="m13-fallback-header">
+            <div class="m13-fallback-badge" aria-hidden="true">M<span>13</span></div>
+            <div>
+              <h1 class="m13-fallback-title">M13 Studio</h1>
+              <p class="m13-fallback-tagline">Fast, lightweight, and engaging mobile apps &amp; games</p>
+            </div>
+          </header>
+
+          <main class="m13-fallback-grid">
+            <article class="m13-fallback-card">
+              <h2>Turbo Tables : Speed run</h2>
+              <p>
+                A 3-lane multiplication speed runner featuring unlockable heroes, tables 1–25 plus
+                Mixed Mode, and Slow or Normal pacing—engineered with zero ads and offline-first
+                speed.
+              </p>
+              <code class="m13-fallback-pkg">com.m13studio.turbotables.speedrun</code>
+              <div class="m13-fallback-actions">
+                <a class="m13-fallback-btn" href="./turbotables/">Overview</a>
+                <a class="m13-fallback-btn m13-fallback-btn-sec" href="./turbotables/privacy-policy.html">
+                  Privacy Policy
+                </a>
+              </div>
+            </article>
+
+            <article class="m13-fallback-card">
+              <h2>T13: Quiz on Tekla Structures</h2>
+              <p>
+                Master Tekla Structures with 3,632 verified detailing questions across 20 structured
+                chapters. Closed Testing on Google Play.
+              </p>
+              <code class="m13-fallback-pkg">com.m13studio.t13quiz</code>
+              <div class="m13-fallback-actions">
+                <a class="m13-fallback-btn" href="./t13-tekla-quiz/index.html">View App</a>
+                <a class="m13-fallback-btn m13-fallback-btn-sec" href="./t13-tekla-quiz/privacy-policy.html">
+                  Privacy Policy
+                </a>
+              </div>
+            </article>
+          </main>
+
+          <footer class="m13-fallback-footer">
+            <span>&copy; 2026 M13 Studio. All rights reserved.</span>
+            <span>Build 15</span>
+          </footer>
+        </div>
+      </div>
+    </div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

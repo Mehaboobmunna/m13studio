@@ -28,7 +28,29 @@ export default defineConfig(() => {
           }
         },
       },
+      // Removes crossorigin from stylesheet links so strict mobile proxies
+      // and in-app WebViews never block CSS loading.
+      {
+        name: 'strip-stylesheet-crossorigin',
+        apply: 'build',
+        transformIndexHtml: {
+          order: 'post',
+          handler(html: string): string {
+            return html.replace(
+              /<link([^>]*?)rel="stylesheet"([^>]*?)\s+crossorigin(?:="[^"]*")?([^>]*?)>/g,
+              '<link$1rel="stylesheet"$2$3>'
+            );
+          },
+        },
+      },
     ],
+    build: {
+      target: ['es2018', 'chrome80', 'safari13.1'],
+      cssTarget: ['chrome80', 'safari13.1'],
+      modulePreload: {
+        polyfill: true,
+      },
+    },
     resolve: {
       alias: {
         '@': path.resolve(__dirname, '.'),
