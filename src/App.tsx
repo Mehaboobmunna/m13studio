@@ -18,7 +18,7 @@ import {
   Zap,
 } from 'lucide-react';
 
-const BUILD_NUMBER = 9;
+const BUILD_NUMBER = 14;
 
 type ReleaseFilter = 'all' | 'published' | 'upcoming';
 
@@ -34,6 +34,7 @@ interface ReleaseItem {
   slug?: string;
   title: string;
   status: 'published' | 'upcoming';
+  statusBadge?: string;
   category: string;
   platform: string;
   packageId?: string;
@@ -41,6 +42,7 @@ interface ReleaseItem {
   highlights: string[];
   screenshots?: AppScreenshot[];
   overviewHref?: string;
+  overviewLabel?: string;
   privacyHref?: string;
 }
 
@@ -65,6 +67,27 @@ const TURBO_TABLES_SCREENSHOTS: AppScreenshot[] = [
   },
 ];
 
+const T13_SCREENSHOTS: AppScreenshot[] = [
+  {
+    src: './assets/aistudio/screenshot_4__1__643548c3.png',
+    label: 'Chapter Quiz',
+    caption: 'Structured dark-mode question cards with difficulty level, chapter tags, energy counter, and live score.',
+    alt: 'T13 quiz question on Advanced Options, .ini and Catalogs asking about firm directory option',
+  },
+  {
+    src: './assets/aistudio/screenshot_5__1__e2fab5a4.png',
+    label: 'Instant +5 XP',
+    caption: 'Verify Tekla Structures options with instant green confirmation, +5 XP rewards, and concise explanations.',
+    alt: 'T13 quiz showing green Correct confirmation for XS_FIRM with +5 XP and explanation box',
+  },
+  {
+    src: './assets/aistudio/screenshot_6__1__dc3d9418.png',
+    label: 'Mistake Review',
+    caption: 'Missed answers highlight the verified Tekla Structures option alongside a direct technical explanation.',
+    alt: 'T13 quiz explaining XS_EXTERNAL_EXCEL_DESIGN_PATH after an incorrect selection',
+  },
+];
+
 const RELEASES: ReleaseItem[] = [
   {
     id: 'turbo-tables',
@@ -80,6 +103,23 @@ const RELEASES: ReleaseItem[] = [
     screenshots: TURBO_TABLES_SCREENSHOTS,
     overviewHref: 'turbotables/',
     privacyHref: 'turbotables/privacy-policy.html',
+  },
+  {
+    id: 't13-tekla-quiz',
+    slug: 't13-tekla-quiz',
+    title: 'T13: Quiz on Tekla Structures',
+    status: 'published',
+    statusBadge: 'Closed Testing on Google Play',
+    category: 'Structural BIM & Engineering',
+    platform: 'Google Play · Android',
+    packageId: 'com.m13studio.t13quiz',
+    summary:
+      'Master Tekla Structures with 3,632 verified detailing questions across 20 structured chapters.',
+    highlights: ['3,632 Verified Questions', '20 Chapters · Offline Bank', '30s Speed Drill'],
+    screenshots: T13_SCREENSHOTS,
+    overviewHref: './t13-tekla-quiz/index.html',
+    overviewLabel: 'View App',
+    privacyHref: './t13-tekla-quiz/privacy-policy.html',
   },
   {
     id: 'upcoming-app',
@@ -222,6 +262,67 @@ function TurboTablesEmblem() {
           d="M41 15L32 33H41L36 49L50 28H40L45 15H41Z"
           fill="#00F0FF"
         />
+      </svg>
+    </div>
+  );
+}
+
+function T13QuizEmblem() {
+  return (
+    <div
+      className="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl border border-[#00F0FF]/30 bg-[#0B0F17]"
+      aria-hidden="true"
+    >
+      <svg
+        viewBox="0 0 64 64"
+        fill="none"
+        xmlns="http://www.w3.org/2000/svg"
+        className="h-12 w-12"
+      >
+        <rect
+          x="6"
+          y="6"
+          width="52"
+          height="52"
+          rx="12"
+          fill="#131B2E"
+          stroke="#00F0FF"
+          strokeOpacity="0.35"
+          strokeWidth="1.5"
+        />
+        <path
+          d="M16 17H48M16 47H48M32 17V47"
+          stroke="#334155"
+          strokeWidth="2.5"
+          strokeLinecap="round"
+        />
+        <circle cx="22" cy="17" r="2" fill="#00F0FF" />
+        <circle cx="42" cy="17" r="2" fill="#00F0FF" />
+        <circle cx="22" cy="47" r="2" fill="#00F0FF" />
+        <circle cx="42" cy="47" r="2" fill="#00F0FF" />
+        <rect
+          x="13"
+          y="22"
+          width="38"
+          height="20"
+          rx="5"
+          fill="#0B0F17"
+          stroke="#00F0FF"
+          strokeOpacity="0.55"
+          strokeWidth="1.25"
+        />
+        <text
+          x="32"
+          y="36.5"
+          textAnchor="middle"
+          fontFamily="Outfit, system-ui, sans-serif"
+          fontSize="14"
+          fontWeight="800"
+          letterSpacing="-0.3"
+        >
+          <tspan fill="#FFFFFF">T</tspan>
+          <tspan fill="#00F0FF">13</tspan>
+        </text>
       </svg>
     </div>
   );
@@ -386,7 +487,11 @@ function HeroScreenshotShowcase({
 export default function App() {
   const [filter, setFilter] = useState<ReleaseFilter>('all');
   const [heroShotIndex, setHeroShotIndex] = useState<number>(0);
-  const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
+  const [lightboxState, setLightboxState] = useState<{
+    shots: AppScreenshot[];
+    index: number;
+    appTitle: string;
+  } | null>(null);
   const [copiedPackageId, setCopiedPackageId] = useState<string | null>(null);
   const [showNotifyForm, setShowNotifyForm] = useState(false);
   const [notifyEmail, setNotifyEmail] = useState('');
@@ -399,25 +504,27 @@ export default function App() {
   });
 
   useEffect(() => {
-    if (lightboxIndex === null) return;
+    if (lightboxState === null) return;
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === 'Escape') {
-        setLightboxIndex(null);
+        setLightboxState(null);
       } else if (event.key === 'ArrowRight') {
-        setLightboxIndex((prev) =>
-          prev === null ? null : (prev + 1) % TURBO_TABLES_SCREENSHOTS.length
-        );
-      } else if (event.key === 'ArrowLeft') {
-        setLightboxIndex((prev) =>
+        setLightboxState((prev) =>
           prev === null
             ? null
-            : (prev + TURBO_TABLES_SCREENSHOTS.length - 1) % TURBO_TABLES_SCREENSHOTS.length
+            : { ...prev, index: (prev.index + 1) % prev.shots.length }
+        );
+      } else if (event.key === 'ArrowLeft') {
+        setLightboxState((prev) =>
+          prev === null
+            ? null
+            : { ...prev, index: (prev.index + prev.shots.length - 1) % prev.shots.length }
         );
       }
     };
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [lightboxIndex]);
+  }, [lightboxState]);
 
   const handleCopyPackageId = async (packageId: string) => {
     try {
@@ -491,10 +598,10 @@ export default function App() {
               Turbo Tables
             </a>
             <a
-              href="turbotables/privacy-policy.html"
+              href="./t13-tekla-quiz/index.html"
               className="whitespace-nowrap shrink-0 transition-colors duration-150 hover:text-[#00F0FF] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#00F0FF]"
             >
-              Privacy
+              T13 Quiz
             </a>
           </div>
 
@@ -563,7 +670,13 @@ export default function App() {
               <HeroScreenshotShowcase
                 activeIndex={heroShotIndex}
                 onSelect={setHeroShotIndex}
-                onOpenLightbox={setLightboxIndex}
+                onOpenLightbox={(idx) =>
+                  setLightboxState({
+                    shots: TURBO_TABLES_SCREENSHOTS,
+                    index: idx,
+                    appTitle: 'Turbo Tables : Speed run',
+                  })
+                }
               />
             </div>
           </div>
@@ -668,14 +781,14 @@ export default function App() {
                 const overviewUrl = app.overviewHref ?? (app.slug ? `${app.slug}/` : undefined);
                 const privacyUrl =
                   app.privacyHref ?? (app.slug ? `${app.slug}/privacy-policy.html` : undefined);
-                const spanClass =
-                  visibleReleases.length >= 3
-                    ? ''
-                    : visibleReleases.length === 1
-                      ? 'lg:col-span-12'
-                      : app.status === 'published'
-                        ? 'lg:col-span-7'
-                        : 'lg:col-span-5';
+                const isThreeUp = visibleReleases.length >= 3;
+                const spanClass = isThreeUp
+                  ? ''
+                  : visibleReleases.length === 1
+                    ? 'lg:col-span-12'
+                    : app.status === 'published'
+                      ? 'lg:col-span-6'
+                      : 'lg:col-span-5';
 
                 if (app.status === 'published') {
                   const isCopied = copiedPackageId === app.packageId;
@@ -683,13 +796,15 @@ export default function App() {
                   return (
                     <article
                       key={app.id}
-                      className={`flex flex-col justify-between rounded-2xl border border-slate-700/60 bg-[#131B2E] p-6 transition-colors duration-150 hover:border-[#00F0FF]/45 sm:p-8 ${spanClass}`}
+                      className={`flex flex-col justify-between rounded-2xl border border-slate-700/60 bg-[#131B2E] p-6 transition-colors duration-150 hover:border-[#00F0FF]/45 ${isThreeUp ? '' : 'sm:p-8'} ${spanClass}`}
                     >
                       <div>
                         {/* Top Identity Row */}
                         <div className="flex flex-col gap-5 sm:flex-row sm:items-start">
                           {app.id === 'turbo-tables' ? (
                             <TurboTablesEmblem />
+                          ) : app.id === 't13-tekla-quiz' ? (
+                            <T13QuizEmblem />
                           ) : (
                             <GenericAppEmblem label={app.title} />
                           )}
@@ -702,6 +817,11 @@ export default function App() {
                             <h3 className="mt-1.5 font-display text-2xl font-bold tracking-tight text-slate-50">
                               {app.title}
                             </h3>
+                            {app.statusBadge && (
+                              <span className="mt-2.5 inline-flex items-center rounded-md border border-[#00F0FF]/40 bg-[#00F0FF]/10 px-2.5 py-1 text-xs font-semibold text-[#00F0FF] whitespace-nowrap">
+                                {app.statusBadge}
+                              </span>
+                            )}
                           </div>
                         </div>
 
@@ -731,7 +851,13 @@ export default function App() {
                               <button
                                 key={shot.src}
                                 type="button"
-                                onClick={() => setLightboxIndex(idx)}
+                                onClick={() =>
+                                  setLightboxState({
+                                    shots: app.screenshots!,
+                                    index: idx,
+                                    appTitle: app.title,
+                                  })
+                                }
                                 aria-label={`Inspect ${shot.label} screenshot`}
                                 className="group relative overflow-hidden rounded-xl border border-slate-700/70 bg-[#0B0F17] p-1 transition-all duration-150 hover:border-[#00F0FF]/60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#00F0FF]"
                               >
@@ -788,7 +914,7 @@ export default function App() {
                             href={overviewUrl}
                             className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-lg bg-[#00F0FF] px-5 py-2.5 text-sm font-semibold text-[#0B0F17] whitespace-nowrap shrink-0 transition-all duration-150 hover:bg-[#3BF4FF] active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#00F0FF]"
                           >
-                            <span>Overview</span>
+                            <span>{app.overviewLabel ?? 'Overview'}</span>
                             <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
                           </a>
                         )}
@@ -965,7 +1091,16 @@ export default function App() {
               href="turbotables/"
               className="whitespace-nowrap transition-colors duration-150 hover:text-[#00F0FF]"
             >
-              Turbo Tables Overview
+              Turbo Tables
+            </a>
+            <span className="text-slate-700" aria-hidden="true">
+              ·
+            </span>
+            <a
+              href="./t13-tekla-quiz/index.html"
+              className="whitespace-nowrap transition-colors duration-150 hover:text-[#00F0FF]"
+            >
+              T13 Tekla Quiz
             </a>
             <span className="text-slate-700" aria-hidden="true">
               ·
@@ -974,7 +1109,16 @@ export default function App() {
               href="turbotables/privacy-policy.html"
               className="whitespace-nowrap transition-colors duration-150 hover:text-[#00F0FF]"
             >
-              Privacy Policy
+              Turbo Tables Privacy
+            </a>
+            <span className="text-slate-700" aria-hidden="true">
+              ·
+            </span>
+            <a
+              href="./t13-tekla-quiz/privacy-policy.html"
+              className="whitespace-nowrap transition-colors duration-150 hover:text-[#00F0FF]"
+            >
+              T13 Privacy
             </a>
             <span className="text-slate-700" aria-hidden="true">
               ·
@@ -987,12 +1131,12 @@ export default function App() {
       </footer>
 
       {/* Fullscreen Screenshot Lightbox */}
-      {lightboxIndex !== null && (
+      {lightboxState !== null && (
         <div
           role="dialog"
           aria-modal="true"
-          aria-label="Turbo Tables screenshot preview"
-          onClick={() => setLightboxIndex(null)}
+          aria-label={`${lightboxState.appTitle} screenshot preview`}
+          onClick={() => setLightboxState(null)}
           className="fixed inset-0 z-50 flex items-center justify-center bg-[#0B0F17]/92 p-4 backdrop-blur-md sm:p-6"
         >
           <div
@@ -1001,17 +1145,17 @@ export default function App() {
           >
             <div className="flex w-full items-center justify-between gap-4">
               <div className="text-sm font-medium text-slate-200">
-                <span>{TURBO_TABLES_SCREENSHOTS[lightboxIndex].label}</span>
+                <span>{lightboxState.shots[lightboxState.index].label}</span>
                 <span className="mx-2 text-slate-600" aria-hidden="true">
                   ·
                 </span>
                 <span className="font-mono text-xs tabular-nums text-slate-400">
-                  {lightboxIndex + 1} / {TURBO_TABLES_SCREENSHOTS.length}
+                  {lightboxState.index + 1} / {lightboxState.shots.length}
                 </span>
               </div>
               <button
                 type="button"
-                onClick={() => setLightboxIndex(null)}
+                onClick={() => setLightboxState(null)}
                 aria-label="Close screenshot preview"
                 className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-slate-700 bg-[#131B2E] text-slate-200 transition-colors hover:border-[#00F0FF]/60 hover:text-[#00F0FF] focus-visible:outline-2 focus-visible:outline-[#00F0FF]"
               >
@@ -1023,9 +1167,13 @@ export default function App() {
               <button
                 type="button"
                 onClick={() =>
-                  setLightboxIndex(
-                    (lightboxIndex + TURBO_TABLES_SCREENSHOTS.length - 1) %
-                      TURBO_TABLES_SCREENSHOTS.length
+                  setLightboxState((prev) =>
+                    prev === null
+                      ? null
+                      : {
+                          ...prev,
+                          index: (prev.index + prev.shots.length - 1) % prev.shots.length,
+                        }
                   )
                 }
                 aria-label="Previous screenshot"
@@ -1036,8 +1184,8 @@ export default function App() {
 
               <div className="overflow-hidden rounded-[28px] border-2 border-[#00F0FF]/40 bg-[#0B0F17] p-1.5 shadow-2xl">
                 <img
-                  src={TURBO_TABLES_SCREENSHOTS[lightboxIndex].src}
-                  alt={TURBO_TABLES_SCREENSHOTS[lightboxIndex].alt}
+                  src={lightboxState.shots[lightboxState.index].src}
+                  alt={lightboxState.shots[lightboxState.index].alt}
                   referrerPolicy="no-referrer"
                   className="max-h-[70vh] w-auto rounded-[22px] object-contain"
                 />
@@ -1046,7 +1194,14 @@ export default function App() {
               <button
                 type="button"
                 onClick={() =>
-                  setLightboxIndex((lightboxIndex + 1) % TURBO_TABLES_SCREENSHOTS.length)
+                  setLightboxState((prev) =>
+                    prev === null
+                      ? null
+                      : {
+                          ...prev,
+                          index: (prev.index + 1) % prev.shots.length,
+                        }
+                  )
                 }
                 aria-label="Next screenshot"
                 className="ml-3 inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-lg border border-slate-700 bg-[#131B2E] text-slate-200 transition-colors hover:border-[#00F0FF]/60 hover:text-[#00F0FF] focus-visible:outline-2 focus-visible:outline-[#00F0FF]"
@@ -1056,7 +1211,7 @@ export default function App() {
             </div>
 
             <p className="max-w-sm text-center text-xs leading-relaxed text-slate-400">
-              {TURBO_TABLES_SCREENSHOTS[lightboxIndex].caption}
+              {lightboxState.shots[lightboxState.index].caption}
             </p>
           </div>
         </div>

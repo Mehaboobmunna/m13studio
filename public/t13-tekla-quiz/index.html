@@ -1,0 +1,1112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>T13: Quiz on Tekla Structures — M13 Studio</title>
+  <meta
+    name="description"
+    content="Master Tekla Structures with 3,632 verified detailing questions across 20 structured chapters. Offline study mode, 30-Second Speed Drill, and no account required."
+  />
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+  <link rel="alternate icon" href="../favicon.ico" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    :root {
+      --bg: #0B0F17;
+      --surface: #131B2E;
+      --surface-elevated: #182238;
+      --accent: #00F0FF;
+      --accent-hover: #3BF4FF;
+      --text-primary: #F8FAFC;
+      --text-secondary: #CBD5E1;
+      --text-muted: #94A3B8;
+      --border: rgba(148, 163, 184, 0.18);
+      --border-subtle: rgba(255, 255, 255, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      background-color: var(--bg);
+      color: var(--text-primary);
+      font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      background-color: var(--bg);
+      background-image: radial-gradient(ellipse 60% 420px at 50% -40px, rgba(0, 240, 255, 0.09), transparent 70%);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3 {
+      font-family: "Outfit", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      margin: 0;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Top bar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(11, 15, 23, 0.9);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .topbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      height: 64px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-family: "Outfit", sans-serif;
+      font-size: 1.125rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+      white-space: nowrap;
+    }
+
+    .brand-logo {
+      width: 34px;
+      height: 34px;
+      flex-shrink: 0;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+    }
+
+    .nav-links a {
+      white-space: nowrap;
+      transition: color 150ms ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--accent);
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 44px;
+      padding: 10px 20px;
+      border-radius: 8px;
+      background: var(--accent);
+      color: var(--bg);
+      font-size: 0.875rem;
+      font-weight: 600;
+      white-space: nowrap;
+      border: none;
+      cursor: pointer;
+      transition: background-color 150ms ease, transform 150ms ease;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+    }
+
+    .btn-primary:active {
+      transform: scale(0.98);
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 44px;
+      padding: 10px 18px;
+      border-radius: 8px;
+      background: var(--surface);
+      color: var(--text-primary);
+      border: 1px solid var(--border);
+      font-size: 0.875rem;
+      font-weight: 500;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: border-color 150ms ease, color 150ms ease;
+    }
+
+    .btn-secondary:hover {
+      border-color: rgba(0, 240, 255, 0.55);
+      color: var(--accent);
+    }
+
+    .btn-compact {
+      min-height: 40px;
+      padding: 8px 14px;
+      font-size: 0.75rem;
+    }
+
+    main {
+      flex: 1;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 48px 0 64px;
+    }
+
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      transition: color 150ms ease;
+    }
+
+    .back-link:hover {
+      color: var(--accent);
+    }
+
+    .hero-grid {
+      margin-top: 28px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 36px;
+      align-items: center;
+    }
+
+    @media (min-width: 960px) {
+      .hero-grid {
+        grid-template-columns: 7fr 5fr;
+        gap: 48px;
+      }
+    }
+
+    .app-identity {
+      display: flex;
+      align-items: flex-start;
+      gap: 18px;
+    }
+
+    .app-icon {
+      width: 68px;
+      height: 68px;
+      flex-shrink: 0;
+      border-radius: 16px;
+      border: 1px solid rgba(0, 240, 255, 0.35);
+      background: var(--surface);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .meta-line {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      letter-spacing: 0.01em;
+    }
+
+    .meta-sep {
+      margin: 0 8px;
+      color: #475569;
+    }
+
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      margin-top: 10px;
+      padding: 4px 10px;
+      border-radius: 6px;
+      border: 1px solid rgba(0, 240, 255, 0.4);
+      background: rgba(0, 240, 255, 0.1);
+      color: var(--accent);
+      font-size: 0.75rem;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .hero h1 {
+      margin-top: 6px;
+      font-size: clamp(1.9rem, 3.8vw, 2.85rem);
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+      text-wrap: balance;
+    }
+
+    .lead {
+      margin: 20px 0 0;
+      max-width: 58ch;
+      font-size: 1rem;
+      line-height: 1.65;
+      color: var(--text-secondary);
+      letter-spacing: 0.01em;
+    }
+
+    .package-box {
+      margin-top: 28px;
+      padding: 16px 18px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .package-label {
+      display: block;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    .package-id {
+      display: block;
+      margin-top: 4px;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.85rem;
+      color: var(--accent);
+      word-break: break-all;
+    }
+
+    .actions {
+      margin-top: 24px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    /* Hero Device Frame */
+    .visual-card {
+      border-radius: 16px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      padding: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background-image: radial-gradient(circle at 50% 45%, rgba(0, 240, 255, 0.12), transparent 65%);
+    }
+
+    .phone-frame {
+      width: 230px;
+      border-radius: 30px;
+      border: 2px solid rgba(0, 240, 255, 0.45);
+      background: #0B0F17;
+      padding: 6px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+      cursor: pointer;
+      transition: transform 150ms ease, border-color 150ms ease;
+    }
+
+    .phone-frame:hover {
+      transform: translateY(-2px);
+      border-color: var(--accent);
+    }
+
+    .phone-frame img {
+      display: block;
+      width: 100%;
+      aspect-ratio: 9 / 19.5;
+      object-fit: cover;
+      border-radius: 23px;
+    }
+
+    /* Key stats row below hero */
+    .stats-strip {
+      margin-top: 44px;
+      padding-top: 28px;
+      border-top: 1px solid var(--border-subtle);
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+
+    @media (min-width: 768px) {
+      .stats-strip {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    .stat-value {
+      font-family: "Outfit", sans-serif;
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--accent);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .stat-label {
+      margin-top: 4px;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    /* Sections */
+    .section {
+      border-top: 1px solid var(--border-subtle);
+      padding: 56px 0;
+    }
+
+    .section-kicker {
+      font-size: 0.75rem;
+      font-weight: 500;
+      color: var(--accent);
+      letter-spacing: 0.02em;
+    }
+
+    .section h2 {
+      margin-top: 8px;
+      font-size: clamp(1.5rem, 2.5vw, 2rem);
+      letter-spacing: -0.02em;
+    }
+
+    /* Feature Banner & Screenshots Gallery */
+    .banner-card {
+      margin-top: 28px;
+      border-radius: 16px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      padding: 10px;
+      overflow: hidden;
+      transition: border-color 150ms ease;
+    }
+
+    .banner-card:hover {
+      border-color: rgba(0, 240, 255, 0.45);
+    }
+
+    .banner-trigger {
+      display: block;
+      width: 100%;
+      padding: 0;
+      border: none;
+      background: #0B0F17;
+      border-radius: 10px;
+      overflow: hidden;
+      cursor: pointer;
+    }
+
+    .banner-trigger img {
+      display: block;
+      width: 100%;
+      height: auto;
+      object-fit: cover;
+      transition: transform 200ms ease;
+    }
+
+    .banner-trigger:hover img {
+      transform: scale(1.01);
+    }
+
+    .gallery-grid {
+      margin-top: 24px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+    }
+
+    @media (min-width: 720px) {
+      .gallery-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .shot-card {
+      border-radius: 16px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      transition: border-color 150ms ease;
+    }
+
+    .shot-card:hover {
+      border-color: rgba(0, 240, 255, 0.45);
+    }
+
+    .shot-trigger {
+      display: block;
+      width: 100%;
+      padding: 6px;
+      border-radius: 22px;
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      background: #0B0F17;
+      cursor: pointer;
+      overflow: hidden;
+    }
+
+    .shot-trigger img {
+      display: block;
+      width: 100%;
+      aspect-ratio: 9 / 19.5;
+      object-fit: cover;
+      border-radius: 16px;
+      transition: transform 200ms ease;
+    }
+
+    .shot-trigger:hover img {
+      transform: scale(1.02);
+    }
+
+    .shot-title {
+      font-family: "Outfit", sans-serif;
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .shot-desc {
+      margin: 4px 0 0;
+      font-size: 0.85rem;
+      line-height: 1.55;
+      color: var(--text-muted);
+    }
+
+    .features-grid {
+      margin-top: 32px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 28px;
+    }
+
+    @media (min-width: 768px) {
+      .features-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 36px;
+      }
+    }
+
+    .pillar {
+      border-top: 1px solid rgba(148, 163, 184, 0.14);
+      padding-top: 20px;
+    }
+
+    .pillar-num {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.75rem;
+      color: var(--accent);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .pillar h3 {
+      margin-top: 10px;
+      font-size: 1.15rem;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .pillar p {
+      margin: 10px 0 0;
+      font-size: 0.92rem;
+      line-height: 1.65;
+      color: var(--text-muted);
+    }
+
+    .pillar code {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.82rem;
+      color: var(--accent);
+    }
+
+    /* Spec table */
+    .specs-grid {
+      margin-top: 28px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    @media (min-width: 640px) {
+      .specs-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .spec-row {
+      padding: 16px 20px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 16px;
+    }
+
+    .spec-key {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .spec-val {
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      text-align: right;
+    }
+
+    .spec-val-mono {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.8rem;
+      color: var(--accent);
+    }
+
+    .disclaimer-box {
+      margin-top: 28px;
+      padding: 18px 20px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: rgba(19, 27, 46, 0.55);
+      font-size: 0.85rem;
+      line-height: 1.65;
+      color: var(--text-secondary);
+    }
+
+    /* Lightbox */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: rgba(11, 15, 23, 0.92);
+      backdrop-filter: blur(10px);
+    }
+
+    .lightbox.open {
+      display: flex;
+    }
+
+    .lightbox-inner {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+      max-width: 920px;
+      width: 100%;
+    }
+
+    .lightbox-header {
+      width: 100%;
+      max-width: 720px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.875rem;
+      color: var(--text-secondary);
+    }
+
+    .lightbox-close {
+      width: 40px;
+      height: 40px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-primary);
+      font-size: 1.25rem;
+      cursor: pointer;
+    }
+
+    .lightbox-frame {
+      border-radius: 22px;
+      border: 2px solid rgba(0, 240, 255, 0.45);
+      background: #0B0F17;
+      padding: 6px;
+      max-width: 100%;
+    }
+
+    .lightbox-frame img {
+      display: block;
+      max-height: 74vh;
+      max-width: 100%;
+      width: auto;
+      border-radius: 16px;
+      object-fit: contain;
+    }
+
+    .lightbox-caption {
+      margin: 0;
+      max-width: 560px;
+      text-align: center;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border-subtle);
+      padding: 28px 0;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+      font-size: 0.75rem;
+    }
+
+    .footer-links a:hover {
+      color: var(--accent);
+    }
+
+    .build-tag {
+      font-family: "JetBrains Mono", monospace;
+      color: #64748B;
+      font-variant-numeric: tabular-nums;
+    }
+
+    @media (max-width: 640px) {
+      .nav-links {
+        display: none;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      * {
+        transition: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <nav class="topbar" aria-label="Primary navigation">
+    <div class="container topbar-inner">
+      <a href="../index.html" class="brand">
+        <svg class="brand-logo" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M12 3H52L61 12V52L52 61H12L3 52V12L12 3Z" fill="#131B2E" stroke="#334155" stroke-width="1.5" />
+          <path d="M45 3H52L61 12V19" stroke="#00F0FF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M3 45V52L12 61H19" stroke="#00F0FF" stroke-opacity="0.5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+          <text x="32" y="39" text-anchor="middle" font-family="Outfit, system-ui, -apple-system, Segoe UI, Arial, sans-serif" font-size="23" font-weight="800" letter-spacing="-0.6">
+            <tspan fill="#FFFFFF">M</tspan><tspan fill="#00F0FF">13</tspan>
+          </text>
+          <rect x="16" y="48" width="16" height="2.2" rx="1.1" fill="#334155" />
+          <rect x="34" y="48" width="14" height="2.2" rx="1.1" fill="#00F0FF" />
+        </svg>
+        <span>M13 Studio</span>
+      </a>
+      <div class="nav-links">
+        <a href="../index.html">All Apps</a>
+        <a href="#screenshots">Screenshots</a>
+        <a href="#features">Features</a>
+        <a href="#details">App Details</a>
+      </div>
+      <a href="./privacy-policy.html" class="btn-primary btn-compact">Privacy Policy</a>
+    </div>
+  </nav>
+
+  <main>
+    <header class="hero">
+      <div class="container">
+        <a href="../index.html" class="back-link">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M19 12H5" />
+            <path d="M12 19l-7-7 7-7" />
+          </svg>
+          <span>Back to M13 Studio</span>
+        </a>
+
+        <div class="hero-grid">
+          <div>
+            <div class="app-identity">
+              <div class="app-icon" aria-hidden="true">
+                <svg viewBox="0 0 64 64" width="52" height="52" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <rect x="6" y="6" width="52" height="52" rx="12" fill="#0B0F17" stroke="#00F0FF" stroke-opacity="0.35" stroke-width="1.5" />
+                  <path d="M16 17H48M16 47H48M32 17V47" stroke="#334155" stroke-width="2.5" stroke-linecap="round" />
+                  <circle cx="22" cy="17" r="2" fill="#00F0FF" />
+                  <circle cx="42" cy="17" r="2" fill="#00F0FF" />
+                  <circle cx="22" cy="47" r="2" fill="#00F0FF" />
+                  <circle cx="42" cy="47" r="2" fill="#00F0FF" />
+                  <rect x="13" y="22" width="38" height="20" rx="5" fill="#131B2E" stroke="#00F0FF" stroke-opacity="0.55" stroke-width="1.25" />
+                  <text x="32" y="36.5" text-anchor="middle" font-family="Outfit, system-ui, sans-serif" font-size="14" font-weight="800" letter-spacing="-0.3">
+                    <tspan fill="#FFFFFF">T</tspan><tspan fill="#00F0FF">13</tspan>
+                  </text>
+                </svg>
+              </div>
+              <div>
+                <div class="meta-line">
+                  <span>Google Play</span>
+                  <span class="meta-sep" aria-hidden="true">·</span>
+                  <span>Structural BIM &amp; Engineering</span>
+                  <span class="meta-sep" aria-hidden="true">·</span>
+                  <span>Android</span>
+                </div>
+                <h1>T13: Quiz on Tekla Structures</h1>
+                <span class="status-badge">Closed Testing on Google Play</span>
+              </div>
+            </div>
+
+            <p class="lead">
+              Master Tekla Structures with 3,632 verified detailing questions across 20 structured
+              chapters—built for structural steel detailers, BIM modelers, and engineering students
+              with a 100% offline question bank and zero sign-up walls.
+            </p>
+
+            <div class="package-box">
+              <div>
+                <span class="package-label">Android Package Identifier</span>
+                <code class="package-id" id="pkg-id">com.m13studio.t13quiz</code>
+              </div>
+              <button type="button" class="btn-secondary btn-compact" id="copy-btn">
+                Copy ID
+              </button>
+            </div>
+
+            <div class="actions">
+              <a href="#screenshots" class="btn-primary">
+                <span>View Screenshots</span>
+              </a>
+              <a href="./privacy-policy.html" class="btn-secondary">
+                <span>Privacy Policy</span>
+              </a>
+              <a href="mailto:m13gameison+turbotables@gmail.com" class="btn-secondary">
+                <span>Contact Support</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="visual-card">
+            <button
+              type="button"
+              class="phone-frame"
+              data-lightbox-src="../assets/aistudio/screenshot_5__1__e2fab5a4.png"
+              data-lightbox-title="Instant Feedback & +5 XP"
+              data-lightbox-caption="Verify Tekla Structures advanced options with instant green confirmation, +5 XP rewards, and concise technical explanations."
+              aria-label="Enlarge T13 Quiz screenshot"
+            >
+              <img
+                src="../assets/aistudio/screenshot_5__1__e2fab5a4.png"
+                alt="T13: Quiz on Tekla Structures showing correct answer XS_FIRM with +5 XP and technical explanation"
+                referrerpolicy="no-referrer"
+              />
+            </button>
+          </div>
+        </div>
+
+        <div class="stats-strip">
+          <div>
+            <div class="stat-value">3,632</div>
+            <div class="stat-label">Verified detailing questions</div>
+          </div>
+          <div>
+            <div class="stat-value">20</div>
+            <div class="stat-label">Structured workflow chapters</div>
+          </div>
+          <div>
+            <div class="stat-value">30s</div>
+            <div class="stat-label">Unlockable Speed Drill mode</div>
+          </div>
+          <div>
+            <div class="stat-value">100%</div>
+            <div class="stat-label">Offline study mode</div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <section id="screenshots" class="section" aria-labelledby="screenshots-title">
+      <div class="container">
+        <div class="section-kicker">App Preview</div>
+        <h2 id="screenshots-title">Feature Banner &amp; Screenshots</h2>
+
+        <!-- Wide Feature Banner -->
+        <div class="banner-card">
+          <button
+            type="button"
+            class="banner-trigger"
+            data-lightbox-src="../assets/aistudio/Gemini_Generated_Image_wjomtewjomtewjom.png_38f345ce_e10082c8.png"
+            data-lightbox-title="T13: Quiz on Tekla Structures — Feature Graphic"
+            data-lightbox-caption="3,600+ verified detailing questions across 20 learning path chapters built for structural steel detailing mastery."
+            aria-label="Enlarge T13 feature banner"
+          >
+            <img
+              src="../assets/aistudio/Gemini_Generated_Image_wjomtewjomtewjom.png_38f345ce_e10082c8.png"
+              alt="T13 Quiz on Tekla Structures feature banner highlighting 3,600+ questions and 20 chapters"
+              loading="lazy"
+              referrerpolicy="no-referrer"
+            />
+          </button>
+        </div>
+
+        <!-- 3-Column Android Screenshots Gallery -->
+        <div class="gallery-grid">
+          <figure class="shot-card" style="margin: 0;">
+            <button
+              type="button"
+              class="shot-trigger"
+              data-lightbox-src="../assets/aistudio/screenshot_4__1__643548c3.png"
+              data-lightbox-title="Structured Chapter Quiz"
+              data-lightbox-caption="Clean dark-mode question cards with difficulty level, chapter tags, energy counter, and live score."
+              aria-label="Enlarge Structured Chapter Quiz screenshot"
+            >
+              <img
+                src="../assets/aistudio/screenshot_4__1__643548c3.png"
+                alt="T13 quiz question on Advanced Options, .ini and Catalogs asking about firm directory option"
+                loading="lazy"
+                referrerpolicy="no-referrer"
+              />
+            </button>
+            <figcaption>
+              <div class="shot-title">Structured Chapter Quiz</div>
+              <p class="shot-desc">Focused dark-mode cards with difficulty indicators, chapter tags, energy balance, and live scoring.</p>
+            </figcaption>
+          </figure>
+
+          <figure class="shot-card" style="margin: 0;">
+            <button
+              type="button"
+              class="shot-trigger"
+              data-lightbox-src="../assets/aistudio/screenshot_5__1__e2fab5a4.png"
+              data-lightbox-title="Instant Explanations & +5 XP"
+              data-lightbox-caption="Earn XP on every correct answer while reinforcing real Tekla Structures configuration concepts."
+              aria-label="Enlarge Instant Explanations and XP screenshot"
+            >
+              <img
+                src="../assets/aistudio/screenshot_5__1__e2fab5a4.png"
+                alt="T13 quiz showing green Correct confirmation for XS_FIRM with +5 XP and explanation box"
+                loading="lazy"
+                referrerpolicy="no-referrer"
+              />
+            </button>
+            <figcaption>
+              <div class="shot-title">Instant Explanations &amp; XP</div>
+              <p class="shot-desc">Every answer immediately reveals concise technical context alongside earned XP progress.</p>
+            </figcaption>
+          </figure>
+
+          <figure class="shot-card" style="margin: 0;">
+            <button
+              type="button"
+              class="shot-trigger"
+              data-lightbox-src="../assets/aistudio/screenshot_6__1__dc3d9418.png"
+              data-lightbox-title="Learn From Every Mistake"
+              data-lightbox-caption="Missed answers clearly highlight the right option and explain the exact Tekla Structures behavior."
+              aria-label="Enlarge Incorrect Answer Explanation screenshot"
+            >
+              <img
+                src="../assets/aistudio/screenshot_6__1__dc3d9418.png"
+                alt="T13 quiz explaining XS_EXTERNAL_EXCEL_DESIGN_PATH after an incorrect selection"
+                loading="lazy"
+                referrerpolicy="no-referrer"
+              />
+            </button>
+            <figcaption>
+              <div class="shot-title">Learn From Every Mistake</div>
+              <p class="shot-desc">Clear green/red answer comparison paired with direct explanations turns errors into retention.</p>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section id="features" class="section" aria-labelledby="features-title">
+      <div class="container">
+        <div class="section-kicker">Core Features</div>
+        <h2 id="features-title">Structured for real-world structural steel detailing</h2>
+
+        <div class="features-grid">
+          <div class="pillar">
+            <div class="pillar-num">01.</div>
+            <h3>3,632 Verified Questions Across 20 Chapters</h3>
+            <p>
+              Structured around a real-world structural steel detailing workflow—from Workspace,
+              Steel/Concrete Modeling, Bolts &amp; Welds, and Connections to Drawing Creation,
+              BOM/Template Editor, Model Sharing, and Advanced <code>.ini</code> / <code>.inp</code>
+              configurations.
+            </p>
+          </div>
+
+          <div class="pillar">
+            <div class="pillar-num">02.</div>
+            <h3>Unlockable 30-Second Speed Drill</h3>
+            <p>
+              Unlocked after completing 3 chapters to test your detailing recall and command speed
+              under time pressure, tracking personal best scores and completion times locally.
+            </p>
+          </div>
+
+          <div class="pillar">
+            <div class="pillar-num">03.</div>
+            <h3>No Account Required</h3>
+            <p>
+              Zero sign-up walls or cloud logins—your completed chapters, earned XP, 7-day daily
+              streaks, UI theme preferences, and Speed Drill personal bests stay strictly on your
+              Android device.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="details" class="section" aria-labelledby="details-title">
+      <div class="container">
+        <div class="section-kicker">Release Specifications</div>
+        <h2 id="details-title">App details &amp; independence notice</h2>
+
+        <div class="specs-grid">
+          <div class="spec-row">
+            <span class="spec-key">Developer</span>
+            <span class="spec-val">M13 Studio</span>
+          </div>
+          <div class="spec-row">
+            <span class="spec-key">Package Name</span>
+            <span class="spec-val spec-val-mono">com.m13studio.t13quiz</span>
+          </div>
+          <div class="spec-row">
+            <span class="spec-key">Release Status</span>
+            <span class="spec-val">Closed Testing on Google Play</span>
+          </div>
+          <div class="spec-row">
+            <span class="spec-key">Question Bank</span>
+            <span class="spec-val">3,632 Questions · 20 Chapters</span>
+          </div>
+          <div class="spec-row">
+            <span class="spec-key">Progress Storage</span>
+            <span class="spec-val">Local Device (SharedPreferences)</span>
+          </div>
+          <div class="spec-row">
+            <span class="spec-key">Support Contact</span>
+            <a class="spec-val" href="mailto:m13gameison+turbotables@gmail.com" style="color: var(--accent);">
+              m13gameison+turbotables@gmail.com
+            </a>
+          </div>
+        </div>
+
+        <div class="disclaimer-box">
+          T13: Quiz on Tekla Structures is an independent educational application developed by M13
+          Studio and is not affiliated with, endorsed by, or sponsored by Trimble Inc.
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div>&copy; 2026 M13 Studio. All rights reserved.</div>
+      <div class="footer-links">
+        <a href="../index.html">M13 Studio Hub</a>
+        <span aria-hidden="true">·</span>
+        <a href="./privacy-policy.html">Privacy Policy</a>
+        <span aria-hidden="true">·</span>
+        <span class="build-tag">Build 14</span>
+      </div>
+    </div>
+  </footer>
+
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Screenshot preview">
+    <div class="lightbox-inner">
+      <div class="lightbox-header">
+        <span id="lightbox-title">Screenshot</span>
+        <button type="button" class="lightbox-close" id="lightbox-close" aria-label="Close preview">&times;</button>
+      </div>
+      <div class="lightbox-frame">
+        <img id="lightbox-img" src="" alt="" referrerpolicy="no-referrer" />
+      </div>
+      <p class="lightbox-caption" id="lightbox-caption"></p>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var btn = document.getElementById('copy-btn');
+      var pkg = document.getElementById('pkg-id');
+      if (btn && pkg) {
+        btn.addEventListener('click', function () {
+          var text = pkg.textContent || '';
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text).catch(function () {});
+          }
+          btn.textContent = 'Copied';
+          window.setTimeout(function () {
+            btn.textContent = 'Copy ID';
+          }, 2000);
+        });
+      }
+
+      var lightbox = document.getElementById('lightbox');
+      var lightboxImg = document.getElementById('lightbox-img');
+      var lightboxTitle = document.getElementById('lightbox-title');
+      var lightboxCaption = document.getElementById('lightbox-caption');
+      var lightboxClose = document.getElementById('lightbox-close');
+      var triggers = document.querySelectorAll('[data-lightbox-src]');
+
+      function closeLightbox() {
+        if (!lightbox) return;
+        lightbox.classList.remove('open');
+      }
+
+      triggers.forEach(function (el) {
+        el.addEventListener('click', function () {
+          if (!lightbox || !lightboxImg) return;
+          lightboxImg.src = el.getAttribute('data-lightbox-src') || '';
+          lightboxImg.alt = el.getAttribute('data-lightbox-title') || 'Screenshot';
+          if (lightboxTitle) lightboxTitle.textContent = el.getAttribute('data-lightbox-title') || '';
+          if (lightboxCaption) lightboxCaption.textContent = el.getAttribute('data-lightbox-caption') || '';
+          lightbox.classList.add('open');
+        });
+      });
+
+      if (lightboxClose) {
+        lightboxClose.addEventListener('click', closeLightbox);
+      }
+      if (lightbox) {
+        lightbox.addEventListener('click', function (e) {
+          if (e.target === lightbox) closeLightbox();
+        });
+      }
+      window.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') closeLightbox();
+      });
+    })();
+  </script>
+</body>
+</html>
